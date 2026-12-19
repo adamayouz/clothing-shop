@@ -97,6 +97,8 @@ textarea{min-height:84px;resize:vertical}
 .summary .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .summary .total{font:900 1.7rem/1.1 var(--display);color:var(--green-dark)}
 .summary p{margin:8px 0 0;font-size:.95rem}
+.summary .row+.row{margin-top:8px}
+.summary .grand{border-top:1.5px solid var(--line);padding-top:10px;margin-top:12px}
 .summary .deliv{padding:10px 12px;background:var(--cream);border-radius:8px;border-left:5px solid var(--red)}
 
 .wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:12px;border:0;border-radius:var(--radius);background:#1a9e4b;color:#fff;font-size:1.1rem;font-weight:800;text-decoration:none;cursor:pointer}
@@ -201,11 +203,11 @@ noscript p{padding:14px;background:#fde8ea;border-radius:8px;font-weight:600}
     </fieldset>
 
     <section class="summary" aria-labelledby="titre-total">
-      <div class="row">
-        <span id="titre-total"><b>Total des articles</b> <span id="count"></span></span>
-        <span class="total" id="total" aria-live="polite">0 DA</span>
-      </div>
-      <p class="deliv"><b>Livraison non incluse.</b> Les frais de livraison vous seront confirmés sur WhatsApp avant la validation de votre commande.</p>
+      <h3 id="titre-total" class="sr-only">Récapitulatif de la commande</h3>
+      <div class="row"><span>Articles <span id="count"></span></span><b id="subtotal">0 DA</b></div>
+      <div class="row"><span>Livraison</span><b id="ship">À indiquer</b></div>
+      <div class="row grand"><b id="grand-label">Total</b><span class="total" id="total" aria-live="polite">0 DA</span></div>
+      <p class="deliv" id="ship-note">Choisissez votre wilaya pour voir les frais de livraison.</p>
     </section>
 
     <div class="alert" id="alert" role="alert" tabindex="-1"></div>
@@ -253,8 +255,8 @@ const CONFIG = {
   SIZES: ["S", "M", "L", "XL"],
 
   DELIVERY: [
-    { id: "domicile", label: "À domicile", needsAddress: true },
-    { id: "relais",   label: "Point relais (stop desk)", needsAddress: false }
+    { id: "domicile", label: "À domicile", needsAddress: true, fee: "home" },
+    { id: "relais",   label: "Point relais (stop desk)", needsAddress: false, fee: "desk" }
   ],
 
   // Photos par couleur. Pour la couleur noire, les photos sont dans le même dossier que index.html.
@@ -271,12 +273,77 @@ const CONFIG = {
 };
 /* ===================== fin des réglages ===================== */
 
-const WILAYAS = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine","Médéa","Mostaganem","M’Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt","Djanet","El M’Ghair","El Meniaa"];
+/* Frais de livraison par wilaya, en DA. home = à domicile, desk = point relais.
+   null = pas de tarif : le client est invité à confirmer sur WhatsApp. */
+const WILAYAS = [
+  { name: "Adrar", home: 1200, desk: 900 },
+  { name: "Chlef", home: 850, desk: 450 },
+  { name: "Laghouat", home: 950, desk: 550 },
+  { name: "Oum El Bouaghi", home: 850, desk: 450 },
+  { name: "Batna", home: 900, desk: 450 },
+  { name: "Béjaïa", home: 800, desk: 450 },
+  { name: "Biskra", home: 950, desk: 550 },
+  { name: "Béchar", home: 1000, desk: 650 },
+  { name: "Blida", home: 650, desk: 400 },
+  { name: "Bouira", home: 750, desk: 450 },
+  { name: "Tamanrasset", home: 1500, desk: 1050 },
+  { name: "Tébessa", home: 900, desk: 500 },
+  { name: "Tlemcen", home: 900, desk: 500 },
+  { name: "Tiaret", home: 850, desk: 450 },
+  { name: "Tizi Ouzou", home: 750, desk: 450 },
+  { name: "Alger", home: 400, desk: 300 },
+  { name: "Djelfa", home: 950, desk: 500 },
+  { name: "Jijel", home: 900, desk: 450 },
+  { name: "Sétif", home: 800, desk: 450 },
+  { name: "Saïda", home: 900, desk: 550 },
+  { name: "Skikda", home: 900, desk: 450 },
+  { name: "Sidi Bel Abbès", home: 900, desk: 450 },
+  { name: "Annaba", home: 850, desk: 450 },
+  { name: "Guelma", home: 900, desk: 450 },
+  { name: "Constantine", home: 800, desk: 450 },
+  { name: "Médéa", home: 800, desk: 450 },
+  { name: "Mostaganem", home: 900, desk: 450 },
+  { name: "M’Sila", home: 850, desk: 500 },
+  { name: "Mascara", home: 900, desk: 450 },
+  { name: "Ouargla", home: 950, desk: 600 },
+  { name: "Oran", home: 800, desk: 450 },
+  { name: "El Bayadh", home: 1000, desk: 600 },
+  { name: "Illizi", home: 1850, desk: 1600 },
+  { name: "Bordj Bou Arréridj", home: 800, desk: 450 },
+  { name: "Boumerdès", home: 700, desk: 400 },
+  { name: "El Tarf", home: 850, desk: 450 },
+  { name: "Tindouf", home: 1800, desk: 1600 },
+  { name: "Tissemsilt", home: 900, desk: 500 },
+  { name: "El Oued", home: 950, desk: 600 },
+  { name: "Khenchela", home: 900, desk: 500 },
+  { name: "Souk Ahras", home: 900, desk: 550 },
+  { name: "Tipaza", home: 700, desk: 450 },
+  { name: "Mila", home: 900, desk: 450 },
+  { name: "Aïn Defla", home: 900, desk: 450 },
+  { name: "Naâma", home: 1000, desk: 600 },
+  { name: "Aïn Témouchent", home: 900, desk: 500 },
+  { name: "Ghardaïa", home: 950, desk: 600 },
+  { name: "Relizane", home: 900, desk: 450 },
+  { name: "Timimoun", home: 1250, desk: 950 },
+  { name: "Bordj Badji Mokhtar", home: 1500, desk: 900 },
+  { name: "Ouled Djellal", home: 950, desk: 550 },
+  { name: "Béni Abbès", home: 1200, desk: 900 },
+  { name: "In Salah", home: 1500, desk: 700 },
+  { name: "In Guezzam", home: 1500, desk: 1000 },
+  { name: "Touggourt", home: 950, desk: 600 },
+  { name: "El M’Ghair", home: 950, desk: 700 },
+  { name: "El Meniaa", home: 1000, desk: 700 }
+];
 
 const $ = (s, r = document) => r.querySelector(s);
 const colorById = id => CONFIG.COLORS.find(c => c.id === id);
 const fmt = (n, sep = "\u00A0") => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep) + sep + "DA";
 const clean = s => s.replace(/\s+/g, " ").trim();
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+const WILAYA_BY_KEY = {};
+WILAYAS.forEach(w => { WILAYA_BY_KEY[norm(w.name)] = w; });
+WILAYA_BY_KEY["mghair"] = WILAYA_BY_KEY["elmghair"];
+WILAYA_BY_KEY["meniaa"] = WILAYA_BY_KEY["elmeniaa"];
 
 /* ---------- Galerie ---------- */
 let currentColor = CONFIG.COLORS[0].id;
@@ -412,7 +479,7 @@ deliveryEl.addEventListener("change", () => {
   $("#adresse-field").hidden = !selectedDelivery().needsAddress;
   update();
 });
-$("#liste-wilayas").innerHTML = WILAYAS.map(w => `<option value="${w}">`).join("");
+$("#liste-wilayas").innerHTML = WILAYAS.map(w => `<option value="${w.name}">`).join("");
 
 /* ---------- Téléphone ---------- */
 function normalizePhone(raw) {
@@ -429,31 +496,58 @@ function totals() {
   return { items, qty, total: qty * CONFIG.PRICE_DA };
 }
 
+function shipping() {
+  const w = WILAYA_BY_KEY[norm($("#wilaya").value)];
+  const d = selectedDelivery();
+  const fee = w ? w[d.fee] : null;
+  return { wilaya: w ? w.name : null, mode: d.label, fee: typeof fee === "number" ? fee : null };
+}
+
 function buildMessage() {
   const t = totals();
   const d = selectedDelivery();
+  const sh = shipping();
   const phone = normalizePhone($("#tel").value);
   const L = ["Bonjour, je souhaite commander :", ""];
   t.items.forEach(i => {
     L.push("• " + i.qty + " × " + CONFIG.PRODUCT_NAME + " – " + colorById(i.color).label +
       " – taille " + (i.size || "à préciser") + " : " + fmt(i.qty * CONFIG.PRICE_DA, " "));
   });
-  L.push("", "Total des articles : " + fmt(t.total, " "), "Livraison : frais à confirmer", "");
+  L.push("", "Total des articles : " + fmt(t.total, " "));
+  if (sh.fee !== null) {
+    L.push("Frais de livraison : " + fmt(sh.fee, " "), "Total à payer : " + fmt(t.total + sh.fee, " "), "");
+  } else {
+    L.push("Frais de livraison : à confirmer", "");
+  }
   L.push("Nom : " + clean($("#nom").value));
   L.push("Téléphone : " + (phone ? prettyPhone(phone) : clean($("#tel").value)));
   L.push("Wilaya : " + clean($("#wilaya").value));
   L.push("Commune : " + clean($("#commune").value));
-  L.push("Livraison : " + d.label);
+  L.push("Mode de livraison : " + d.label);
   if (d.needsAddress) L.push("Adresse : " + clean($("#adresse").value));
   const notes = clean($("#notes").value);
   if (notes) L.push("Remarque : " + notes);
-  L.push("", "Merci de me confirmer les frais de livraison.");
+  L.push("", sh.fee !== null ? "Merci de me confirmer ma commande." : "Merci de me confirmer les frais de livraison.");
   return L.join("\n");
 }
 
 function update() {
   const t = totals();
-  $("#total").textContent = fmt(t.total);
+  const sh = shipping();
+  $("#subtotal").textContent = fmt(t.total);
+  if (sh.fee !== null) {
+    $("#ship").textContent = fmt(sh.fee);
+    $("#grand-label").textContent = "Total à payer";
+    $("#total").textContent = fmt(t.total + sh.fee);
+    $("#ship-note").innerHTML = "Frais pour <b>" + sh.wilaya + "</b> : livraison " + sh.mode.toLowerCase() + ". Nous confirmons votre commande sur WhatsApp.";
+  } else {
+    $("#ship").textContent = "À confirmer";
+    $("#grand-label").textContent = "Total (hors livraison)";
+    $("#total").textContent = fmt(t.total);
+    $("#ship-note").textContent = sh.wilaya
+      ? "Les frais de livraison pour cette wilaya vous seront confirmés sur WhatsApp."
+      : "Choisissez votre wilaya dans la liste pour voir les frais de livraison. Ils seront confirmés sur WhatsApp.";
+  }
   $("#count").textContent = "(" + t.qty + (t.qty > 1 ? " hoodies)" : " hoodie)");
   t.items.forEach(i => {
     const el = itemsEl.querySelector(`.item[data-id="${i.id}"] .line-total`);
