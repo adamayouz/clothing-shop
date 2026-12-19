@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hoodie MCA cropped – Commande par WhatsApp</title>
-<meta name="description" content="Hoodie MCA cropped, motif Mouloudia au dos. Gris ou noir, tailles S à XL. 3 500 DA. Commandez en quelques secondes sur WhatsApp.">
+<title>Hoodie MCA cropped – Commander</title>
+<meta name="description" content="Hoodie MCA cropped, motif Mouloudia au dos. Gris ou noir, tailles S à XL. 3 500 DA. Commandez en quelques secondes.">
 <meta name="theme-color" content="#0e6b3b">
 <meta property="og:title" content="Hoodie MCA cropped – 3 500 DA">
-<meta property="og:description" content="Motif Mouloudia au dos. Gris ou noir, tailles S à XL. Commande par WhatsApp.">
+<meta property="og:description" content="Motif Mouloudia au dos. Gris ou noir, tailles S à XL. Commandez en ligne.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e6b3b'/%3E%3Cpath d='M12 52V30a20 20 0 0 1 40 0v22' fill='none' stroke='%23f4ecd6' stroke-width='5'/%3E%3Crect x='12' y='46' width='40' height='6' fill='%23c9283a'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="MCA%20hoodie%20gris%20dos.jpg">
@@ -296,14 +296,14 @@ noscript p{padding:14px;background:#fde8ea;border-radius:8px;font-weight:600}
 
     <p class="privacy" id="privacy" hidden>En envoyant votre commande, vos informations sont transmises au vendeur uniquement pour traiter votre commande.</p>
 
-    <details>
+    <details id="preview-box">
       <summary>Voir le message qui sera envoyé</summary>
       <pre id="preview" aria-live="off"></pre>
     </details>
   </form>
 
   <footer>
-    <p>Commande par WhatsApp : <span id="wa-display"></span></p>
+    <p>Une question ? Écrivez-nous sur WhatsApp : <span id="wa-display"></span></p>
     <p>Aucun compte à créer. Vos informations ne sont pas enregistrées sur cet appareil.</p>
   </footer>
 </main>
@@ -322,7 +322,11 @@ const CONFIG = {
   // Collez ici l'adresse de votre relais Cloudflare, par exemple
   // "https://mca-commandes.votrenom.workers.dev"
   // Laissez "" (vide) pour garder uniquement le bouton WhatsApp.
-  ORDER_ENDPOINT: "",
+  ORDER_ENDPOINT: "https://steep-river-f9c8produitdzworker.adamayouz27.workers.dev",
+
+  // Afficher aussi le bouton "Commander sur WhatsApp" ? (true = oui, false = non)
+  // Il n'est de toute façon affiché que si ORDER_ENDPOINT est vide.
+  SHOW_WHATSAPP_BUTTON: false,
 
   PRODUCT_NAME: "Hoodie MCA cropped",
   PRICE_DA: 3500,
@@ -778,7 +782,7 @@ sendBtn.addEventListener("click", async () => {
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) throw new Error("envoi");
     $("#done-ref").textContent = payload.ref;
-    ["#send", "#or", "#wa", "#privacy"].forEach(sel => { $(sel).style.display = "none"; });
+    ["#send", "#or", "#wa", "#privacy", "#preview-box"].forEach(sel => { $(sel).style.display = "none"; });
     const done = $("#done");
     done.hidden = false;
     done.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -786,7 +790,9 @@ sendBtn.addEventListener("click", async () => {
   } catch (err) {
     sendBtn.disabled = false;
     sendBtn.textContent = "Envoyer ma commande";
-    alertEl.textContent = "L’envoi n’a pas fonctionné. Vérifiez votre connexion et réessayez, ou utilisez le bouton WhatsApp ci-dessous.";
+    alertEl.textContent = CONFIG.SHOW_WHATSAPP_BUTTON
+      ? "L’envoi n’a pas fonctionné. Vérifiez votre connexion et réessayez, ou utilisez le bouton WhatsApp ci-dessous."
+      : "L’envoi n’a pas fonctionné. Vérifiez votre connexion et réessayez. Si le problème continue, écrivez-nous sur WhatsApp : " + $("#wa-display").textContent + ".";
     alertEl.classList.add("on");
     alertEl.focus({ preventScroll: true });
   } finally {
@@ -797,16 +803,25 @@ sendBtn.addEventListener("click", async () => {
 function setupOrderMode() {
   if (!CONFIG.ORDER_ENDPOINT) return;
   sendBtn.style.display = "block";
-  $("#or").style.display = "block";
   $("#privacy").hidden = false;
   const wa = $("#wa");
-  wa.classList.add("alt");
-  $("#wa-label").textContent = "Commander plutôt sur WhatsApp";
-  $("#how-list").innerHTML =
-    "<li>Remplissez le formulaire ci-dessus.</li>" +
-    "<li>Touchez « Envoyer ma commande » : elle nous arrive directement.</li>" +
-    "<li>Nous vous contactons sur votre numéro pour confirmer la livraison.</li>" +
-    "<li>Vous préférez WhatsApp ? Utilisez le bouton blanc, puis <b>appuyez sur « Envoyer »</b> dans WhatsApp.</li>";
+  if (CONFIG.SHOW_WHATSAPP_BUTTON) {
+    $("#or").style.display = "block";
+    wa.classList.add("alt");
+    $("#wa-label").textContent = "Commander plutôt sur WhatsApp";
+    $("#how-list").innerHTML =
+      "<li>Remplissez le formulaire ci-dessus.</li>" +
+      "<li>Touchez « Envoyer ma commande » : elle nous arrive directement.</li>" +
+      "<li>Nous vous contactons sur votre numéro pour confirmer la livraison.</li>" +
+      "<li>Vous préférez WhatsApp ? Utilisez le bouton blanc, puis <b>appuyez sur « Envoyer »</b> dans WhatsApp.</li>";
+  } else {
+    wa.style.display = "none";
+    $("#preview-box").style.display = "none";
+    $("#how-list").innerHTML =
+      "<li>Remplissez le formulaire ci-dessus.</li>" +
+      "<li>Touchez « Envoyer ma commande » : elle nous arrive directement.</li>" +
+      "<li>Nous vous contactons sur votre numéro pour confirmer la livraison.</li>";
+  }
 }
 
 /* ---------- Démarrage ---------- */
