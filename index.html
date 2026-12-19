@@ -68,6 +68,7 @@ label,.lab{display:block;font-weight:600;margin:0 0 5px}
 .hint{display:block;font-weight:400;font-size:.875rem;color:var(--muted)}
 input[type=text],input[type=tel],textarea{width:100%;min-height:48px;padding:11px 12px;border:1.5px solid #9d9680;border-radius:8px;background:var(--white)}
 textarea{min-height:84px;resize:vertical}
+select{width:100%;min-height:48px;padding:11px 12px;border:1.5px solid #9d9680;border-radius:8px;background:var(--white);font-size:1rem}
 [aria-invalid="true"]{border-color:var(--red)!important}
 .error{display:none;margin:5px 0 0;color:var(--red);font-size:.9rem;font-weight:600}
 .error.on{display:block}
@@ -90,7 +91,7 @@ textarea{min-height:84px;resize:vertical}
 .line-total{margin:10px 0 0;color:var(--muted);font-size:.95rem}
 .add{width:100%;min-height:48px;border:2px dashed var(--green);border-radius:var(--radius);background:transparent;color:var(--green-dark);font-weight:700;cursor:pointer}
 
-#adresse-field[hidden]{display:none}
+#adresse-field[hidden],#wilaya-autre-field[hidden]{display:none}
 
 /* Récapitulatif */
 .summary{border:2px solid var(--green);border-radius:var(--radius);background:var(--white);padding:16px;margin:0 0 16px}
@@ -198,11 +199,18 @@ noscript p{padding:14px;background:#fde8ea;border-radius:8px;font-weight:600}
       </div>
 
       <div class="field">
-        <label for="wilaya">Wilaya <span class="hint">Choisissez dans la liste ou écrivez-la</span></label>
-        <input type="text" id="wilaya" name="wilaya" list="liste-wilayas" autocomplete="off" required aria-describedby="err-wilaya">
-        <datalist id="liste-wilayas"></datalist>
+        <label for="wilaya">Wilaya</label>
+        <select id="wilaya" name="wilaya" required aria-describedby="err-wilaya">
+          <option value="">Choisir ma wilaya…</option>
+        </select>
+        <p class="error" id="err-wilaya">Choisissez votre wilaya dans la liste.</p>
         <p class="fee-line" id="wilaya-fees" aria-live="polite"></p>
-        <p class="error" id="err-wilaya">Indiquez votre wilaya.</p>
+      </div>
+
+      <div class="field" id="wilaya-autre-field" hidden>
+        <label for="wilaya-autre">Votre wilaya <span class="hint">Écrivez-la</span></label>
+        <input type="text" id="wilaya-autre" name="wilaya-autre" autocomplete="off" aria-describedby="err-wilaya-autre">
+        <p class="error" id="err-wilaya-autre">Indiquez votre wilaya.</p>
       </div>
 
       <div class="field">
@@ -508,7 +516,13 @@ deliveryEl.addEventListener("change", () => {
   $("#adresse-field").hidden = !selectedDelivery().needsAddress;
   update();
 });
-$("#liste-wilayas").innerHTML = WILAYAS.map(w => `<option value="${w.name}">`).join("");
+$("#wilaya").insertAdjacentHTML("beforeend",
+  WILAYAS.map(w => `<option value="${w.name}">${w.name}</option>`).join("") +
+  '<option value="__autre">Autre wilaya (je l’écris)</option>');
+const wilayaValue = () => {
+  const v = $("#wilaya").value;
+  return v === "__autre" ? clean($("#wilaya-autre").value) : v;
+};
 
 /* ---------- Téléphone ---------- */
 function normalizePhone(raw) {
@@ -526,7 +540,7 @@ function totals() {
 }
 
 function shipping() {
-  const w = WILAYA_BY_KEY[norm($("#wilaya").value)];
+  const w = WILAYA_BY_KEY[norm(wilayaValue())];
   const d = selectedDelivery();
   const fee = w ? w[d.fee] : null;
   return { wilaya: w ? w.name : null, mode: d.label, fee: typeof fee === "number" ? fee : null };
@@ -550,7 +564,7 @@ function buildMessage() {
   }
   L.push("Nom : " + clean($("#nom").value));
   L.push("Téléphone : " + (phone ? prettyPhone(phone) : clean($("#tel").value)));
-  L.push("Wilaya : " + clean($("#wilaya").value));
+  L.push("Wilaya : " + clean(wilayaValue()));
   L.push("Commune : " + clean($("#commune").value));
   L.push("Mode de livraison : " + d.label);
   if (d.needsAddress) L.push("Adresse : " + clean($("#adresse").value));
@@ -563,7 +577,8 @@ function buildMessage() {
 function update() {
   const t = totals();
   const sh = shipping();
-  const wl = WILAYA_BY_KEY[norm($("#wilaya").value)];
+  $("#wilaya-autre-field").hidden = $("#wilaya").value !== "__autre";
+  const wl = WILAYA_BY_KEY[norm(wilayaValue())];
   $("#wilaya-fees").textContent = wl
     ? "Livraison à " + wl.name + " : " + fmt(wl.home) + " à domicile, " + fmt(wl.desk) + " en stop desk."
     : "";
@@ -601,7 +616,12 @@ function validate() {
   const need = (id, err, test) => { const el = $("#" + id); if (setError(el, err, !test(el.value))) bad.push(el); };
   need("nom", "err-nom", v => clean(v).length >= 3);
   need("tel", "err-tel", v => !!normalizePhone(v));
-  need("wilaya", "err-wilaya", v => clean(v).length >= 2);
+  if ($("#wilaya").value === "__autre") {
+    setError($("#wilaya"), "err-wilaya", false);
+    need("wilaya-autre", "err-wilaya-autre", v => clean(v).length >= 2);
+  } else {
+    need("wilaya", "err-wilaya", v => !!v);
+  }
   need("commune", "err-commune", v => clean(v).length >= 2);
   if (selectedDelivery().needsAddress) need("adresse", "err-adresse", v => clean(v).length >= 5);
   else setError($("#adresse"), "err-adresse", false);
@@ -614,11 +634,14 @@ function validate() {
   return bad;
 }
 
-["nom", "tel", "wilaya", "commune", "adresse", "notes"].forEach(id => {
-  $("#" + id).addEventListener("input", () => {
-    if ($("#" + id).getAttribute("aria-invalid") === "true") validate();
+["nom", "tel", "wilaya", "wilaya-autre", "commune", "adresse", "notes"].forEach(id => {
+  const el = $("#" + id);
+  const handler = () => {
+    if (el.getAttribute("aria-invalid") === "true") validate();
     update();
-  });
+  };
+  el.addEventListener("input", handler);
+  el.addEventListener("change", handler);
 });
 
 /* ---------- Bouton WhatsApp ---------- */
