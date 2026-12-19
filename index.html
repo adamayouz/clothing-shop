@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoodie MCA cropped – Commande par WhatsApp</title>
+<meta name="description" content="Hoodie MCA cropped, motif Mouloudia au dos. Gris ou noir, tailles S à XL. 3 500 DA. Commandez en quelques secondes sur WhatsApp.">
+<meta name="theme-color" content="#0e6b3b">
+<meta property="og:title" content="Hoodie MCA cropped – 3 500 DA">
+<meta property="og:description" content="Motif Mouloudia au dos. Gris ou noir, tailles S à XL. Commande par WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e6b3b'/%3E%3Cpath d='M12 52V30a20 20 0 0 1 40 0v22' fill='none' stroke='%23f4ecd6' stroke-width='5'/%3E%3Crect x='12' y='46' width='40' height='6' fill='%23c9283a'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="images/hoodie-gris-dos.jpg">
+
+<style>
+:root{
+  --green:#0e6b3b;
+  --green-dark:#0a4f2b;
+  --red:#c01f33;
+  --cream:#f4ecd6;
+  --paper:#fbf9f3;
+  --ink:#16201a;
+  --muted:#56625a;
+  --line:#d9d2bd;
+  --white:#fff;
+  --radius:10px;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:"Arial Black","Segoe UI Black","Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.5 var(--font);padding-bottom:env(safe-area-inset-bottom,0)}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.stripe{height:8px;background:linear-gradient(90deg,var(--green) 0 50%,var(--red) 50% 100%)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+/* En-tête produit */
+.hero{padding:20px 0 8px}
+.hero h1{margin:0;font:900 1.9rem/1.05 var(--display);letter-spacing:-.01em;color:var(--green-dark)}
+.hero .sub{margin:6px 0 0;color:var(--muted)}
+.price{margin:12px 0 0;font:900 1.6rem/1 var(--display);color:var(--ink)}
+.price small{font:600 .9rem var(--font);color:var(--muted);margin-left:6px}
+
+/* Galerie */
+.gallery{margin-top:16px}
+.stage{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.stage img{width:100%;height:100%;object-fit:contain}
+.placeholder{padding:24px;text-align:center;color:var(--muted)}
+.placeholder strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
+.thumbs{display:flex;gap:10px;margin-top:10px}
+.thumbs button{width:64px;height:64px;padding:0;border:2px solid var(--line);border-radius:8px;background:var(--white);overflow:hidden;cursor:pointer}
+.thumbs button[aria-current="true"]{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+
+.cta-top{display:block;margin:18px 0 0;padding:14px;border-radius:var(--radius);background:var(--green);color:#fff;text-align:center;font-weight:700;text-decoration:none}
+.cta-top:active{background:var(--green-dark)}
+
+/* Formulaire */
+form{margin:28px 0 0}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+legend{padding:0;margin:0 0 10px;font:900 1.15rem/1.2 var(--display);color:var(--green-dark)}
+.field{margin:0 0 14px}
+label,.lab{display:block;font-weight:600;margin:0 0 5px}
+.hint{display:block;font-weight:400;font-size:.875rem;color:var(--muted)}
+input[type=text],input[type=tel],textarea{width:100%;min-height:48px;padding:11px 12px;border:1.5px solid #9d9680;border-radius:8px;background:var(--white)}
+textarea{min-height:84px;resize:vertical}
+[aria-invalid="true"]{border-color:var(--red)!important}
+.error{display:none;margin:5px 0 0;color:var(--red);font-size:.9rem;font-weight:600}
+.error.on{display:block}
+
+.item{border:1.5px solid var(--line);border-radius:var(--radius);background:var(--white);padding:14px;margin:0 0 12px}
+.item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.item-head b{font-size:1rem}
+.link-btn{background:none;border:0;color:var(--red);font-weight:700;padding:8px 4px;cursor:pointer;text-decoration:underline}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;gap:8px;min-width:56px;min-height:46px;padding:0 14px;border:1.5px solid #9d9680;border-radius:8px;background:var(--white);font-weight:600;justify-content:center}
+.opt input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.35);flex:none}
+.qty{display:inline-flex;align-items:center;border:1.5px solid #9d9680;border-radius:8px;overflow:hidden;background:var(--white)}
+.qty button{width:46px;height:46px;border:0;background:var(--cream);font-size:1.4rem;font-weight:700;cursor:pointer}
+.qty input{width:52px;height:46px;border:0;text-align:center;font-weight:700;background:var(--white);-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.line-total{margin:10px 0 0;color:var(--muted);font-size:.95rem}
+.add{width:100%;min-height:48px;border:2px dashed var(--green);border-radius:var(--radius);background:transparent;color:var(--green-dark);font-weight:700;cursor:pointer}
+
+#adresse-field[hidden]{display:none}
+
+/* Récapitulatif */
+.summary{border:2px solid var(--green);border-radius:var(--radius);background:var(--white);padding:16px;margin:0 0 16px}
+.summary .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.summary .total{font:900 1.7rem/1.1 var(--display);color:var(--green-dark)}
+.summary p{margin:8px 0 0;font-size:.95rem}
+.summary .deliv{padding:10px 12px;background:var(--cream);border-radius:8px;border-left:5px solid var(--red)}
+
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:12px;border:0;border-radius:var(--radius);background:#1a9e4b;color:#fff;font-size:1.1rem;font-weight:800;text-decoration:none;cursor:pointer}
+.wa:active{background:#14803c}
+.wa svg{width:26px;height:26px;fill:#fff;flex:none}
+.alert{display:none;margin:0 0 12px;padding:12px;border-radius:8px;background:#fde8ea;border:1.5px solid var(--red);color:#7b1220;font-weight:600}
+.alert.on{display:block}
+
+.how{margin:22px 0 0;padding:16px;background:var(--cream);border-radius:var(--radius)}
+.how h2{margin:0 0 8px;font:900 1.05rem var(--display);color:var(--green-dark)}
+.how ol{margin:0;padding-left:20px}
+.how li{margin:4px 0}
+details{margin:14px 0 0}
+summary{cursor:pointer;font-weight:600;color:var(--muted)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:12px;font:.875rem/1.45 var(--font);margin:8px 0 0}
+
+footer{margin:32px 0 24px;color:var(--muted);font-size:.9rem;text-align:center}
+noscript p{padding:14px;background:#fde8ea;border-radius:8px;font-weight:600}
+
+@media (min-width:640px){
+  .hero h1{font-size:2.3rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .opt span,.wa,.cta-top{transition:background-color .15s,border-color .15s}
+}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>Hoodie MCA cropped</h1>
+    <p class="sub">Motif Mouloudia imprimé au dos. Gris ou noir, du S au XL.</p>
+    <p class="price"><span id="hero-price">3 500 DA</span><small>par hoodie</small></p>
+  </header>
+
+  <section class="gallery" aria-label="Photos du produit">
+    <div class="stage" id="stage"></div>
+    <div class="thumbs" id="thumbs" role="group" aria-label="Choisir une photo"></div>
+  </section>
+
+  <a class="cta-top" href="#commande">Commander ce hoodie</a>
+
+  <noscript><p>Pour passer commande, activez JavaScript dans votre navigateur ou ouvrez ce lien dans Chrome ou Safari.</p></noscript>
+
+  <form id="commande" novalidate autocomplete="on" aria-labelledby="titre-commande">
+    <h2 id="titre-commande" class="sr-only">Formulaire de commande</h2>
+
+    <fieldset>
+      <legend>1. Votre hoodie</legend>
+      <div id="items"></div>
+      <button type="button" class="add" id="add-item">+ Ajouter une autre taille ou couleur</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Vos informations</legend>
+
+      <div class="field">
+        <label for="nom">Nom et prénom</label>
+        <input type="text" id="nom" name="nom" autocomplete="name" required aria-describedby="err-nom">
+        <p class="error" id="err-nom">Entrez votre nom et prénom.</p>
+      </div>
+
+      <div class="field">
+        <label for="tel">Numéro de téléphone <span class="hint">Exemple : 0555 12 34 56</span></label>
+        <input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel" required aria-describedby="err-tel">
+        <p class="error" id="err-tel">Entrez un numéro algérien valide, par exemple 0555 12 34 56.</p>
+      </div>
+
+      <div class="field">
+        <label for="wilaya">Wilaya <span class="hint">Choisissez dans la liste ou écrivez-la</span></label>
+        <input type="text" id="wilaya" name="wilaya" list="liste-wilayas" autocomplete="off" required aria-describedby="err-wilaya">
+        <datalist id="liste-wilayas"></datalist>
+        <p class="error" id="err-wilaya">Indiquez votre wilaya.</p>
+      </div>
+
+      <div class="field">
+        <label for="commune">Commune</label>
+        <input type="text" id="commune" name="commune" autocomplete="address-level2" required aria-describedby="err-commune">
+        <p class="error" id="err-commune">Indiquez votre commune.</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Livraison</legend>
+      <div class="field" role="radiogroup" aria-labelledby="lab-livraison">
+        <span class="lab" id="lab-livraison">Mode de livraison</span>
+        <div class="opts" id="delivery-opts"></div>
+      </div>
+
+      <div class="field" id="adresse-field">
+        <label for="adresse">Adresse de livraison <span class="hint">Rue, quartier, repère</span></label>
+        <textarea id="adresse" name="adresse" autocomplete="street-address" aria-describedby="err-adresse"></textarea>
+        <p class="error" id="err-adresse">Indiquez votre adresse pour la livraison à domicile.</p>
+      </div>
+
+      <div class="field">
+        <label for="notes">Remarque <span class="hint">Facultatif</span></label>
+        <textarea id="notes" name="notes"></textarea>
+      </div>
+    </fieldset>
+
+    <section class="summary" aria-labelledby="titre-total">
+      <div class="row">
+        <span id="titre-total"><b>Total des articles</b> <span id="count"></span></span>
+        <span class="total" id="total" aria-live="polite">0 DA</span>
+      </div>
+      <p class="deliv"><b>Livraison non incluse.</b> Les frais de livraison vous seront confirmés sur WhatsApp avant la validation de votre commande.</p>
+    </section>
+
+    <div class="alert" id="alert" role="alert" tabindex="-1"></div>
+
+    <a class="wa" id="wa" href="#commande" role="button">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.01L4 29l8.1-1.57a12 12 0 0 0 3.94.67C22.68 28.1 28 22.7 28 16.06 28 9.4 22.68 3 16.04 3Zm0 22.1c-1.2 0-2.38-.32-3.4-.93l-.5-.3-4.8.93.95-4.68-.33-.52a9.9 9.9 0 0 1-1.52-5.26c0-5.5 4.5-9.97 10.04-9.97 5.5 0 9.96 4.47 9.96 9.97 0 5.5-4.46 10.76-9.4 10.76Zm5.5-7.5c-.3-.15-1.78-.88-2.06-.98-.27-.1-.47-.15-.67.15-.2.3-.77.98-.95 1.18-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.4-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.38-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+      <span>Commander sur WhatsApp</span>
+    </a>
+
+    <section class="how" aria-labelledby="titre-how">
+      <h2 id="titre-how">Comment ça marche ?</h2>
+      <ol>
+        <li>Remplissez le formulaire ci-dessus.</li>
+        <li>Touchez « Commander sur WhatsApp » : WhatsApp s’ouvre avec votre message déjà écrit.</li>
+        <li><b>Appuyez sur « Envoyer » dans WhatsApp.</b> Votre commande n’est transmise qu’à ce moment-là.</li>
+        <li>Nous vous répondons pour confirmer les frais de livraison.</li>
+      </ol>
+    </section>
+
+    <details>
+      <summary>Voir le message qui sera envoyé</summary>
+      <pre id="preview" aria-live="off"></pre>
+    </details>
+  </form>
+
+  <footer>
+    <p>Commande par WhatsApp : <span id="wa-display"></span></p>
+    <p>Aucun compte à créer. Vos informations ne sont pas enregistrées sur cet appareil.</p>
+  </footer>
+</main>
+
+<script>
+/* =====================================================================
+   RÉGLAGES DE LA BOUTIQUE : modifiez uniquement cette section
+   ===================================================================== */
+const CONFIG = {
+  // >>> NUMÉRO WHATSAPP DES COMMANDES <<<
+  // Format international, chiffres seulement, sans "+" ni espaces ni 0 initial.
+  // +213 780 33 04 70  devient  213780330470
+  WHATSAPP_NUMBER: "213780330470",
+
+  PRODUCT_NAME: "Hoodie MCA cropped",
+  PRICE_DA: 3500,
+  MAX_QTY: 10,
+  SIZES: ["S", "M", "L", "XL"],
+
+  DELIVERY: [
+    { id: "domicile", label: "À domicile", needsAddress: true },
+    { id: "relais",   label: "Point relais (stop desk)", needsAddress: false }
+  ],
+
+  // Photos par couleur. Pour la couleur noire, déposez la photo dans le
+  // dossier images/ sous le nom ci-dessous : elle s'affichera toute seule.
+  COLORS: [
+    { id: "gris", label: "Gris", hex: "#9a9a9a", photos: [
+      { src: "images/hoodie-gris-dos.jpg", thumb: "images/hoodie-gris-dos-mini.jpg",
+        alt: "Hoodie gris vu de dos avec un grand motif Mouloudia Club d’Alger : écusson MCA 1921, vue d’Alger, stade et bannière « Depuis 1921 – Un lien éternel »." },
+      { src: "images/hoodie-gris-face-dos.jpg", thumb: "images/hoodie-gris-face-dos-mini.jpg",
+        alt: "Hoodie gris, face et dos : petit logo MCA sur la poitrine devant, et au dos un motif Mouloudia avec une arche et un stade." }
+    ]},
+    { id: "noir", label: "Noir", hex: "#1b1b1b", photos: [
+      { src: "images/hoodie-noir-dos.jpg", thumb: "images/hoodie-noir-dos.jpg",
+        alt: "Hoodie noir vu de dos avec le motif Mouloudia." }
+    ]}
+  ]
+};
+/* ===================== fin des réglages ===================== */
+
+const WILAYAS = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine","Médéa","Mostaganem","M’Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt","Djanet","El M’Ghair","El Meniaa"];
+
+const $ = (s, r = document) => r.querySelector(s);
+const colorById = id => CONFIG.COLORS.find(c => c.id === id);
+const fmt = (n, sep = "\u00A0") => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep) + sep + "DA";
+const clean = s => s.replace(/\s+/g, " ").trim();
+
+/* ---------- Galerie ---------- */
+let currentColor = CONFIG.COLORS[0].id;
+const stage = $("#stage"), thumbs = $("#thumbs");
+
+function showPhoto(color, index) {
+  const photo = color.photos[index];
+  stage.innerHTML = "";
+  const img = new Image();
+  img.alt = photo.alt;
+  img.decoding = "async";
+  img.onerror = () => {
+    stage.innerHTML = "";
+    const ph = document.createElement("div");
+    ph.className = "placeholder";
+    ph.innerHTML = "<strong>Photo du coloris " + color.label.toLowerCase() + " bientôt disponible</strong>Ce coloris est disponible à la commande.";
+    stage.appendChild(ph);
+  };
+  img.src = photo.src;
+  stage.appendChild(img);
+  thumbs.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", i === index ? "true" : "false"));
+}
+
+function setGallery(colorId) {
+  currentColor = colorId;
+  const color = colorById(colorId);
+  thumbs.innerHTML = "";
+  if (color.photos.length > 1) {
+    color.photos.forEach((p, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Voir la photo " + (i + 1) + " sur " + color.photos.length + " : coloris " + color.label.toLowerCase());
+      const t = new Image();
+      t.src = p.thumb; t.alt = ""; t.width = 64; t.height = 64; t.loading = "lazy";
+      b.appendChild(t);
+      b.addEventListener("click", () => showPhoto(color, i));
+      thumbs.appendChild(b);
+    });
+  }
+  showPhoto(color, 0);
+}
+
+/* ---------- Articles ---------- */
+const itemsEl = $("#items");
+let itemSeq = 0;
+
+function itemTemplate(n, id, first) {
+  const colors = CONFIG.COLORS.map((c, i) =>
+    `<label class="opt"><input type="radio" name="color-${id}" value="${c.id}" ${i === 0 ? "checked" : ""}><span><i class="dot" style="background:${c.hex}"></i>${c.label}</span></label>`).join("");
+  const sizes = CONFIG.SIZES.map(s =>
+    `<label class="opt"><input type="radio" name="size-${id}" value="${s}"><span>${s}</span></label>`).join("");
+  return `
+    <div class="item-head"><b class="item-title">Article ${n}</b>${first ? "" : `<button type="button" class="link-btn" data-remove>Retirer</button>`}</div>
+    <div class="field" role="radiogroup" aria-label="Couleur de l’article ${n}"><span class="lab">Couleur</span><div class="opts">${colors}</div></div>
+    <div class="field" role="radiogroup" aria-label="Taille de l’article ${n}" aria-describedby="err-size-${id}"><span class="lab">Taille</span><div class="opts">${sizes}</div>
+      <p class="error" id="err-size-${id}">Choisissez une taille.</p></div>
+    <div class="field"><label for="qty-${id}">Quantité</label>
+      <div class="qty"><button type="button" data-minus aria-label="Diminuer la quantité">−</button>
+      <input id="qty-${id}" type="text" inputmode="numeric" pattern="[0-9]*" value="1" aria-label="Quantité">
+      <button type="button" data-plus aria-label="Augmenter la quantité">+</button></div></div>
+    <p class="line-total"></p>`;
+}
+
+function addItem() {
+  const id = ++itemSeq;
+  const el = document.createElement("div");
+  el.className = "item";
+  el.dataset.id = id;
+  el.innerHTML = itemTemplate(itemsEl.children.length + 1, id, itemsEl.children.length === 0);
+  itemsEl.appendChild(el);
+  renumber(); update();
+}
+
+function renumber() {
+  [...itemsEl.children].forEach((el, i) => {
+    $(".item-title", el).textContent = "Article " + (i + 1);
+  });
+}
+
+function readItem(el) {
+  const id = el.dataset.id;
+  const color = (el.querySelector(`input[name="color-${id}"]:checked`) || {}).value;
+  const size = (el.querySelector(`input[name="size-${id}"]:checked`) || {}).value || "";
+  let qty = parseInt($(`#qty-${id}`).value, 10);
+  if (!qty || qty < 1) qty = 1;
+  if (qty > CONFIG.MAX_QTY) qty = CONFIG.MAX_QTY;
+  return { id, color, size, qty };
+}
+
+itemsEl.addEventListener("click", e => {
+  const item = e.target.closest(".item"); if (!item) return;
+  const input = $(`#qty-${item.dataset.id}`);
+  const cur = parseInt(input.value, 10) || 1;
+  if (e.target.closest("[data-plus]")) input.value = Math.min(CONFIG.MAX_QTY, cur + 1);
+  else if (e.target.closest("[data-minus]")) input.value = Math.max(1, cur - 1);
+  else if (e.target.closest("[data-remove]")) { item.remove(); renumber(); }
+  update();
+});
+itemsEl.addEventListener("change", e => {
+  if (e.target.name && e.target.name.startsWith("color-")) setGallery(e.target.value);
+  if (e.target.type === "radio" && e.target.name.startsWith("size-")) {
+    $("#err-size-" + e.target.name.split("-")[1]).classList.remove("on");
+  }
+  update();
+});
+itemsEl.addEventListener("input", e => {
+  if (e.target.id && e.target.id.startsWith("qty-")) {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 2);
+    update();
+  }
+});
+itemsEl.addEventListener("focusout", e => {
+  if (e.target.id && e.target.id.startsWith("qty-")) {
+    const v = parseInt(e.target.value, 10);
+    e.target.value = !v || v < 1 ? 1 : Math.min(v, CONFIG.MAX_QTY);
+    update();
+  }
+});
+$("#add-item").addEventListener("click", () => {
+  addItem();
+  const last = itemsEl.lastElementChild;
+  const first = last.querySelector("input"); if (first) first.focus();
+});
+
+/* ---------- Livraison ---------- */
+const deliveryEl = $("#delivery-opts");
+CONFIG.DELIVERY.forEach((d, i) => {
+  deliveryEl.insertAdjacentHTML("beforeend",
+    `<label class="opt"><input type="radio" name="livraison" value="${d.id}" ${i === 0 ? "checked" : ""}><span>${d.label}</span></label>`);
+});
+const selectedDelivery = () => CONFIG.DELIVERY.find(d => d.id === $('input[name="livraison"]:checked').value);
+deliveryEl.addEventListener("change", () => {
+  $("#adresse-field").hidden = !selectedDelivery().needsAddress;
+  update();
+});
+$("#liste-wilayas").innerHTML = WILAYAS.map(w => `<option value="${w}">`).join("");
+
+/* ---------- Téléphone ---------- */
+function normalizePhone(raw) {
+  const d = raw.replace(/[\s.\-()]/g, "");
+  const m = d.match(/^(?:\+|00)?213([567]\d{8})$/) || d.match(/^0([567]\d{8})$/);
+  return m ? "0" + m[1] : null;
+}
+const prettyPhone = p => p.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})$/, "$1 $2 $3 $4");
+
+/* ---------- Total et message ---------- */
+function totals() {
+  const items = [...itemsEl.children].map(readItem);
+  const qty = items.reduce((s, i) => s + i.qty, 0);
+  return { items, qty, total: qty * CONFIG.PRICE_DA };
+}
+
+function buildMessage() {
+  const t = totals();
+  const d = selectedDelivery();
+  const phone = normalizePhone($("#tel").value);
+  const L = ["Bonjour, je souhaite commander :", ""];
+  t.items.forEach(i => {
+    L.push("• " + i.qty + " × " + CONFIG.PRODUCT_NAME + " – " + colorById(i.color).label +
+      " – taille " + (i.size || "à préciser") + " : " + fmt(i.qty * CONFIG.PRICE_DA, " "));
+  });
+  L.push("", "Total des articles : " + fmt(t.total, " "), "Livraison : frais à confirmer", "");
+  L.push("Nom : " + clean($("#nom").value));
+  L.push("Téléphone : " + (phone ? prettyPhone(phone) : clean($("#tel").value)));
+  L.push("Wilaya : " + clean($("#wilaya").value));
+  L.push("Commune : " + clean($("#commune").value));
+  L.push("Livraison : " + d.label);
+  if (d.needsAddress) L.push("Adresse : " + clean($("#adresse").value));
+  const notes = clean($("#notes").value);
+  if (notes) L.push("Remarque : " + notes);
+  L.push("", "Merci de me confirmer les frais de livraison.");
+  return L.join("\n");
+}
+
+function update() {
+  const t = totals();
+  $("#total").textContent = fmt(t.total);
+  $("#count").textContent = "(" + t.qty + (t.qty > 1 ? " hoodies)" : " hoodie)");
+  t.items.forEach(i => {
+    const el = itemsEl.querySelector(`.item[data-id="${i.id}"] .line-total`);
+    if (el) el.textContent = i.qty + " × " + fmt(CONFIG.PRICE_DA) + " = " + fmt(i.qty * CONFIG.PRICE_DA);
+  });
+  $("#preview").textContent = buildMessage();
+}
+
+/* ---------- Validation ---------- */
+function setError(input, errId, bad) {
+  input.setAttribute("aria-invalid", bad ? "true" : "false");
+  $("#" + errId).classList.toggle("on", bad);
+  return bad;
+}
+
+function validate() {
+  const bad = [];
+  const need = (id, err, test) => { const el = $("#" + id); if (setError(el, err, !test(el.value))) bad.push(el); };
+  need("nom", "err-nom", v => clean(v).length >= 3);
+  need("tel", "err-tel", v => !!normalizePhone(v));
+  need("wilaya", "err-wilaya", v => clean(v).length >= 2);
+  need("commune", "err-commune", v => clean(v).length >= 2);
+  if (selectedDelivery().needsAddress) need("adresse", "err-adresse", v => clean(v).length >= 5);
+  else setError($("#adresse"), "err-adresse", false);
+  [...itemsEl.children].forEach(el => {
+    const i = readItem(el);
+    const missing = !i.size;
+    $("#err-size-" + i.id).classList.toggle("on", missing);
+    if (missing) bad.push(el.querySelector(`input[name="size-${i.id}"]`));
+  });
+  return bad;
+}
+
+["nom", "tel", "wilaya", "commune", "adresse", "notes"].forEach(id => {
+  $("#" + id).addEventListener("input", () => {
+    if ($("#" + id).getAttribute("aria-invalid") === "true") validate();
+    update();
+  });
+});
+
+/* ---------- Bouton WhatsApp ---------- */
+const wa = $("#wa"), alertEl = $("#alert");
+wa.addEventListener("click", e => {
+  const bad = validate();
+  if (bad.length) {
+    e.preventDefault();
+    alertEl.textContent = "Quelques informations manquent ou sont incorrectes. Vérifiez les champs signalés en rouge.";
+    alertEl.classList.add("on");
+    alertEl.focus({ preventScroll: true });
+    bad[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    bad[0].focus({ preventScroll: true });
+    return;
+  }
+  alertEl.classList.remove("on");
+  wa.href = "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildMessage());
+});
+$("#commande").addEventListener("submit", e => e.preventDefault());
+
+/* ---------- Démarrage ---------- */
+(function init() {
+  $("#hero-price").innerHTML = fmt(CONFIG.PRICE_DA);
+  const n = CONFIG.WHATSAPP_NUMBER;
+  $("#wa-display").textContent = /^213\d{9}$/.test(n)
+    ? "+213 " + n.slice(3, 6) + " " + n.slice(6, 8) + " " + n.slice(8, 10) + " " + n.slice(10)
+    : "+" + n;
+  setGallery(currentColor);
+  addItem();
+  $("#adresse-field").hidden = !selectedDelivery().needsAddress;
+  update();
+})();
+</script>
+</body>
+</html>
