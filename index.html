@@ -105,6 +105,18 @@ select{width:100%;min-height:48px;padding:11px 12px;border:1.5px solid #9d9680;b
 .wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:12px;border:0;border-radius:var(--radius);background:#1a9e4b;color:#fff;font-size:1.1rem;font-weight:800;text-decoration:none;cursor:pointer}
 .wa:active{background:#14803c}
 .wa svg{width:26px;height:26px;fill:#fff;flex:none}
+.send{display:none;width:100%;min-height:58px;padding:12px;border:0;border-radius:var(--radius);background:var(--green);color:#fff;font-size:1.1rem;font-weight:800;cursor:pointer}
+.send:active{background:var(--green-dark)}
+.send:disabled{opacity:.7;cursor:wait}
+.or{display:none;margin:10px 0;text-align:center;color:var(--muted);font-weight:600}
+.wa.alt{background:transparent;color:#14803c;border:2px solid #1a9e4b;min-height:50px;font-size:1rem}
+.wa.alt svg{fill:#14803c}
+.privacy{margin:10px 0 0;font-size:.85rem;color:var(--muted);text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{margin:0 0 16px;padding:18px;border-radius:var(--radius);background:#e6f4ea;border:2px solid #1a9e4b;color:#0d4a24}
+.done h3{margin:0 0 6px;font:900 1.2rem var(--display)}
+.done p{margin:6px 0 0}
+.done[hidden]{display:none}
 .alert{display:none;margin:0 0 12px;padding:12px;border-radius:8px;background:#fde8ea;border:1.5px solid var(--red);color:#7b1220;font-weight:600}
 .alert.on{display:block}
 
@@ -257,20 +269,32 @@ noscript p{padding:14px;background:#fde8ea;border-radius:8px;font-weight:600}
 
     <div class="alert" id="alert" role="alert" tabindex="-1"></div>
 
+    <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="done" id="done" role="status" tabindex="-1" hidden>
+      <h3>Commande envoyée ✅</h3>
+      <p>Merci ! Nous avons bien reçu votre commande. Référence : <b id="done-ref"></b></p>
+      <p>Nous vous contactons très bientôt sur votre numéro pour confirmer la livraison.</p>
+    </div>
+
+    <button type="button" class="send" id="send">Envoyer ma commande</button>
+    <p class="or" id="or">ou</p>
     <a class="wa" id="wa" href="#commande" role="button">
       <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.01L4 29l8.1-1.57a12 12 0 0 0 3.94.67C22.68 28.1 28 22.7 28 16.06 28 9.4 22.68 3 16.04 3Zm0 22.1c-1.2 0-2.38-.32-3.4-.93l-.5-.3-4.8.93.95-4.68-.33-.52a9.9 9.9 0 0 1-1.52-5.26c0-5.5 4.5-9.97 10.04-9.97 5.5 0 9.96 4.47 9.96 9.97 0 5.5-4.46 10.76-9.4 10.76Zm5.5-7.5c-.3-.15-1.78-.88-2.06-.98-.27-.1-.47-.15-.67.15-.2.3-.77.98-.95 1.18-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.4-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.38-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
-      <span>Commander sur WhatsApp</span>
+      <span id="wa-label">Commander sur WhatsApp</span>
     </a>
 
     <section class="how" aria-labelledby="titre-how">
       <h2 id="titre-how">Comment ça marche ?</h2>
-      <ol>
+      <ol id="how-list">
         <li>Remplissez le formulaire ci-dessus.</li>
         <li>Touchez « Commander sur WhatsApp » : WhatsApp s’ouvre avec votre message déjà écrit.</li>
         <li><b>Appuyez sur « Envoyer » dans WhatsApp.</b> Votre commande n’est transmise qu’à ce moment-là.</li>
         <li>Nous vous répondons pour confirmer les frais de livraison.</li>
       </ol>
     </section>
+
+    <p class="privacy" id="privacy" hidden>En envoyant votre commande, vos informations sont transmises au vendeur uniquement pour traiter votre commande.</p>
 
     <details>
       <summary>Voir le message qui sera envoyé</summary>
@@ -293,6 +317,12 @@ const CONFIG = {
   // Format international, chiffres seulement, sans "+" ni espaces ni 0 initial.
   // +213 780 33 04 70  devient  213780330470
   WHATSAPP_NUMBER: "213780330470",
+
+  // >>> ADRESSE DE RÉCEPTION DES COMMANDES (voir le guide Telegram) <<<
+  // Collez ici l'adresse de votre relais Cloudflare, par exemple
+  // "https://mca-commandes.votrenom.workers.dev"
+  // Laissez "" (vide) pour garder uniquement le bouton WhatsApp.
+  ORDER_ENDPOINT: "",
 
   PRODUCT_NAME: "Hoodie MCA cropped",
   PRICE_DA: 3500,
@@ -698,6 +728,87 @@ wa.addEventListener("click", e => {
 });
 $("#commande").addEventListener("submit", e => e.preventDefault());
 
+/* ---------- Envoi direct de la commande (Telegram via relais) ---------- */
+const sendBtn = $("#send");
+let orderRef = null;
+
+function buildPayload() {
+  const t = totals(), sh = shipping(), d = selectedDelivery();
+  if (!orderRef) orderRef = "MCA-" + Date.now().toString(36).slice(-5).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
+  return {
+    ref: orderRef,
+    website: $("#website").value,
+    name: clean($("#nom").value),
+    phone: normalizePhone($("#tel").value),
+    wilaya: clean(wilayaValue()),
+    commune: clean(communeValue()),
+    delivery: d.label,
+    address: d.needsAddress ? clean($("#adresse").value) : "",
+    notes: clean($("#notes").value),
+    items: t.items.map(i => ({ color: colorById(i.color).label, size: i.size, qty: i.qty })),
+    subtotal: t.total,
+    shipping: sh.fee,
+    total: sh.fee !== null ? t.total + sh.fee : null
+  };
+}
+
+sendBtn.addEventListener("click", async () => {
+  const bad = validate();
+  if (bad.length) {
+    alertEl.textContent = "Quelques informations manquent ou sont incorrectes. Vérifiez les champs signalés en rouge.";
+    alertEl.classList.add("on");
+    alertEl.focus({ preventScroll: true });
+    bad[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    bad[0].focus({ preventScroll: true });
+    return;
+  }
+  alertEl.classList.remove("on");
+  const payload = buildPayload();
+  sendBtn.disabled = true;
+  sendBtn.textContent = "Envoi en cours…";
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch(CONFIG.ORDER_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error("envoi");
+    $("#done-ref").textContent = payload.ref;
+    ["#send", "#or", "#wa", "#privacy"].forEach(sel => { $(sel).style.display = "none"; });
+    const done = $("#done");
+    done.hidden = false;
+    done.scrollIntoView({ behavior: "smooth", block: "center" });
+    done.focus({ preventScroll: true });
+  } catch (err) {
+    sendBtn.disabled = false;
+    sendBtn.textContent = "Envoyer ma commande";
+    alertEl.textContent = "L’envoi n’a pas fonctionné. Vérifiez votre connexion et réessayez, ou utilisez le bouton WhatsApp ci-dessous.";
+    alertEl.classList.add("on");
+    alertEl.focus({ preventScroll: true });
+  } finally {
+    clearTimeout(timer);
+  }
+});
+
+function setupOrderMode() {
+  if (!CONFIG.ORDER_ENDPOINT) return;
+  sendBtn.style.display = "block";
+  $("#or").style.display = "block";
+  $("#privacy").hidden = false;
+  const wa = $("#wa");
+  wa.classList.add("alt");
+  $("#wa-label").textContent = "Commander plutôt sur WhatsApp";
+  $("#how-list").innerHTML =
+    "<li>Remplissez le formulaire ci-dessus.</li>" +
+    "<li>Touchez « Envoyer ma commande » : elle nous arrive directement.</li>" +
+    "<li>Nous vous contactons sur votre numéro pour confirmer la livraison.</li>" +
+    "<li>Vous préférez WhatsApp ? Utilisez le bouton blanc, puis <b>appuyez sur « Envoyer »</b> dans WhatsApp.</li>";
+}
+
 /* ---------- Démarrage ---------- */
 (function init() {
   $("#hero-price").innerHTML = fmt(CONFIG.PRICE_DA);
@@ -716,6 +827,7 @@ $("#commande").addEventListener("submit", e => e.preventDefault());
   };
   drawRows("");
   $("#filtre").addEventListener("input", e => drawRows(e.target.value));
+  setupOrderMode();
   refreshCommunes();
   setGallery(currentColor);
   addItem();
