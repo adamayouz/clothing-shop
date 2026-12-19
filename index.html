@@ -118,6 +118,18 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--white);border:1p
 footer{margin:32px 0 24px;color:var(--muted);font-size:.9rem;text-align:center}
 noscript p{padding:14px;background:#fde8ea;border-radius:8px;font-weight:600}
 
+.ship-from{margin:6px 0 0;font-weight:600;color:var(--green-dark)}
+.fee-line{margin:6px 0 0;padding:8px 10px;border-radius:8px;background:var(--cream);font-weight:600;font-size:.95rem}
+.fee-line:empty{display:none}
+.tarifs{margin:14px 0 0;border:1.5px solid var(--green);border-radius:var(--radius);background:var(--white)}
+.tarifs summary{padding:14px;font-weight:800;color:var(--green-dark);cursor:pointer}
+.tarifs-body{padding:0 14px 14px}
+.tarifs input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #9d9680;border-radius:8px;background:var(--white);margin-bottom:10px}
+.tarifs-scroll{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.tarifs table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tarifs th,.tarifs td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.tarifs th:first-child{text-align:left;font-weight:600;white-space:normal}
+.tarifs thead th{position:sticky;top:0;background:var(--green);color:#fff;font-weight:700}
 @media (min-width:640px){
   .hero h1{font-size:2.3rem}
 }
@@ -134,6 +146,7 @@ noscript p{padding:14px;background:#fde8ea;border-radius:8px;font-weight:600}
     <h1>Hoodie MCA cropped</h1>
     <p class="sub">Motif Mouloudia imprimé au dos. Gris ou noir, du S au XL.</p>
     <p class="price"><span id="hero-price">3 500 DA</span><small>par hoodie</small></p>
+    <p class="ship-from" id="ship-from"></p>
   </header>
 
   <section class="gallery" aria-label="Photos du produit">
@@ -142,6 +155,21 @@ noscript p{padding:14px;background:#fde8ea;border-radius:8px;font-weight:600}
   </section>
 
   <a class="cta-top" href="#commande">Commander ce hoodie</a>
+
+  <details class="tarifs" id="tarifs">
+    <summary>Voir les tarifs de livraison par wilaya</summary>
+    <div class="tarifs-body">
+      <label for="filtre" class="sr-only">Chercher une wilaya</label>
+      <input type="text" id="filtre" placeholder="Chercher une wilaya" autocomplete="off">
+      <div class="tarifs-scroll" tabindex="0" role="region" aria-label="Tableau des frais de livraison">
+        <table>
+          <caption class="sr-only">Frais de livraison en dinars (DA) par wilaya</caption>
+          <thead><tr><th scope="col">Wilaya</th><th scope="col">Domicile</th><th scope="col">Stop desk</th></tr></thead>
+          <tbody id="tarifs-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
 
   <noscript><p>Pour passer commande, activez JavaScript dans votre navigateur ou ouvrez ce lien dans Chrome ou Safari.</p></noscript>
 
@@ -173,6 +201,7 @@ noscript p{padding:14px;background:#fde8ea;border-radius:8px;font-weight:600}
         <label for="wilaya">Wilaya <span class="hint">Choisissez dans la liste ou écrivez-la</span></label>
         <input type="text" id="wilaya" name="wilaya" list="liste-wilayas" autocomplete="off" required aria-describedby="err-wilaya">
         <datalist id="liste-wilayas"></datalist>
+        <p class="fee-line" id="wilaya-fees" aria-live="polite"></p>
         <p class="error" id="err-wilaya">Indiquez votre wilaya.</p>
       </div>
 
@@ -534,6 +563,10 @@ function buildMessage() {
 function update() {
   const t = totals();
   const sh = shipping();
+  const wl = WILAYA_BY_KEY[norm($("#wilaya").value)];
+  $("#wilaya-fees").textContent = wl
+    ? "Livraison à " + wl.name + " : " + fmt(wl.home) + " à domicile, " + fmt(wl.desk) + " en stop desk."
+    : "";
   $("#subtotal").textContent = fmt(t.total);
   if (sh.fee !== null) {
     $("#ship").textContent = fmt(sh.fee);
@@ -613,6 +646,17 @@ $("#commande").addEventListener("submit", e => e.preventDefault());
   $("#wa-display").textContent = /^213\d{9}$/.test(n)
     ? "+213 " + n.slice(3, 6) + " " + n.slice(6, 8) + " " + n.slice(8, 10) + " " + n.slice(10)
     : "+" + n;
+  const allFees = WILAYAS.flatMap(w => [w.home, w.desk]).filter(f => typeof f === "number");
+  $("#ship-from").textContent = "+ livraison selon votre wilaya, de " + fmt(Math.min(...allFees)) + " à " + fmt(Math.max(...allFees));
+  const rowsEl = $("#tarifs-rows");
+  const drawRows = q => {
+    const k = norm(q || "");
+    rowsEl.innerHTML = WILAYAS.filter(w => !k || norm(w.name).includes(k)).map(w =>
+      `<tr><th scope="row">${w.name}</th><td>${fmt(w.home)}</td><td>${fmt(w.desk)}</td></tr>`).join("") ||
+      `<tr><td colspan="3" style="text-align:center">Aucune wilaya trouvée</td></tr>`;
+  };
+  drawRows("");
+  $("#filtre").addEventListener("input", e => drawRows(e.target.value));
   setGallery(currentColor);
   addItem();
   $("#adresse-field").hidden = !selectedDelivery().needsAddress;
