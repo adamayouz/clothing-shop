@@ -186,6 +186,12 @@ body{padding-bottom:84px}
 .bar b{display:block;font:900 1.1rem/1.1 var(--display);color:var(--green-dark)}
 .bar span{font-size:.85rem;color:var(--muted)}
 .bar a{padding:13px 22px;border-radius:var(--radius);background:var(--green);color:#fff;font-weight:800;text-decoration:none}
+.turn{position:absolute;inset:0;transform-style:preserve-3d}
+.turn img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:none!important;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.turn .face{backface-visibility:hidden}
+.stage.is3d{touch-action:pan-y;position:relative;background:radial-gradient(ellipse at 50% 85%,#e9e5d6 0,#fff 62%)}
+.btn3d{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.btn3d[aria-pressed="true"]{background:#fff;color:var(--green-dark);border-color:var(--green)}
 </style>
 </head>
 <body>
@@ -346,11 +352,11 @@ const CONFIG = {
         { id: "gris", label: "Gris", hex: "#9a9a9a", photos: [
           { src: "MCA%20hoodie%20gris%20dos.jpg", thumb: "MCA%20hoodie%20gris%20dos.jpg",
             alt: "Hoodie gris vu de dos avec un grand motif Mouloudia Club d’Alger : écusson MCA 1921, vue d’Alger, stade et bannière « Depuis 1921 – Un lien éternel »." }
-        ]},
+        ], view3d: { front: "3d-face-gris.webp", back: "MCA%20hoodie%20gris%20dos.jpg" }},
         { id: "noir", label: "Noir", hex: "#1b1b1b", photos: [
           { src: "MCA%20hoodie%20noir%20dos.jpg", thumb: "MCA%20hoodie%20noir%20dos.jpg",
             alt: "Hoodie noir vu de dos avec le motif Mouloudia." }
-        ]}
+        ], view3d: { front: "3d-face-noir.webp", back: "MCA%20hoodie%20noir%20dos.jpg" }}
       ]},
     { id: "usma", short: "USMA", name: "Hoodie USM Alger",
       sub: "Motif USM Alger imprimé au dos. Gris ou noir, du S au XL.",
@@ -359,11 +365,11 @@ const CONFIG = {
         { id: "gris", label: "Gris", hex: "#9a9a9a", photos: [
           { src: "USMA%20hoodie%20gris%20dos.jpg", thumb: "USMA%20hoodie%20gris%20dos.jpg",
             alt: "Hoodie gris vu de dos avec un grand motif USM Alger : écusson USMA 1937, vue d’Alger et de la baie, supporters de Soustara et bannière « Depuis 1937 – Un lien éternel »." }
-        ]},
+        ], view3d: { front: "3d-face-gris.webp", back: "3d-usma-dos-gris.webp" }},
         { id: "noir", label: "Noir", hex: "#1b1b1b", photos: [
           { src: "USMA%20hoodie%20noir%20dos.jpg", thumb: "USMA%20hoodie%20noir%20dos.jpg",
             alt: "Hoodie noir vu de dos avec le motif USM Alger : écusson USMA 1937 et bannière « Depuis 1937 – Un lien éternel »." }
-        ]}
+        ], view3d: { front: "3d-face-noir.webp", back: "3d-usma-dos-noir.webp" }}
       ]}
   ]
 };
@@ -452,6 +458,9 @@ const allPhotos = p => p.colors.flatMap(c => c.photos.map(ph => ({ color: c, pho
 function showCardPhoto(card, pid, idx) {
   const entry = allPhotos(productById(pid))[idx];
   const stage = $(".stage", card);
+  cardState[pid] = entry.color.id;
+  card.querySelectorAll(".thumbs button").forEach((b, i) => b.setAttribute("aria-current", i === idx ? "true" : "false"));
+  if (stage.classList.contains("is3d")) { build3d(card, pid); return; }
   stage.innerHTML = "";
   const img = new Image();
   img.alt = entry.photo.alt;
@@ -465,8 +474,39 @@ function showCardPhoto(card, pid, idx) {
   };
   img.src = entry.photo.src;
   stage.appendChild(img);
-  cardState[pid] = entry.color.id;
-  card.querySelectorAll(".thumbs button").forEach((b, i) => b.setAttribute("aria-current", i === idx ? "true" : "false"));
+}
+/* Vue 3D : face + dos réels, avec de l’épaisseur, qui tournent à 360° */
+const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function build3d(card, pid) {
+  const stage = $(".stage", card), v = colorById(pid, cardState[pid]).view3d;
+  stage.innerHTML = "";
+  const turn = document.createElement("div");
+  turn.className = "turn";
+  const add = (src, tf, cls, filter) => {
+    const i = new Image();
+    i.src = src; i.alt = ""; i.draggable = false; i.className = cls;
+    i.style.transform = tf;
+    if (filter) i.style.filter = filter;
+    turn.appendChild(i);
+  };
+  const D = 20, N = 8;
+  for (let k = 0; k <= N; k++) add(v.front, `translateZ(${-D + 2 * D * k / N}px)`, "", "brightness(.6)");
+  add(v.front, `translateZ(${D + .5}px)`, "face");
+  add(v.back, `rotateY(180deg) translateZ(${D + .5}px)`, "face");
+  stage.appendChild(turn);
+  card._turn = turn;
+}
+function run3d(card) {
+  const s = card._s = card._s || { ang: 25, drag: false, last: 0 };
+  const stage = $(".stage", card);
+  const tick = t => {
+    if (!stage.classList.contains("is3d")) { s.on = false; return; }
+    if (!s.drag && !reduceMotion) s.ang += (t - (s.last || t)) * 0.03;
+    s.last = t;
+    if (card._turn) card._turn.style.transform = `rotateY(${s.ang}deg)`;
+    requestAnimationFrame(tick);
+  };
+  if (!s.on) { s.on = true; s.last = 0; requestAnimationFrame(tick); }
 }
 function showColorOnCard(pid, cid) {
   const card = $(`.product[data-id="${pid}"]`);
@@ -501,20 +541,20 @@ function buildProducts() {
     root.appendChild(card);
     showCardPhoto(card, p.id, 0);
     const st = $(".stage", card), b3 = $(".btn3d", card);
-    const img3 = () => st.querySelector("img");
-    const rot = e => {
-      const r = st.getBoundingClientRect(), im = img3();
-      if (im) im.style.transform = `rotateY(${((e.clientX - r.left) / r.width - .5) * 70}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 24}deg)`;
-    };
+    b3.textContent = "Vue 3D 360°";
     b3.addEventListener("click", () => {
       const on = b3.getAttribute("aria-pressed") !== "true";
       b3.setAttribute("aria-pressed", on);
+      b3.textContent = on ? "Voir la photo" : "Vue 3D 360°";
       st.classList.toggle("is3d", on);
-      if (img3()) img3().style.transform = "";
+      const cur = cardState[p.id];
+      showCardPhoto(card, p.id, photos.findIndex(e => e.color.id === cur));
+      if (on) run3d(card);
     });
-    st.addEventListener("pointerdown", e => { if (st.classList.contains("is3d")) { st.classList.add("drag"); st.setPointerCapture(e.pointerId); rot(e); } });
-    st.addEventListener("pointermove", e => { if (st.classList.contains("drag")) rot(e); });
-    ["pointerup", "pointercancel"].forEach(ev => st.addEventListener(ev, () => { st.classList.remove("drag"); if (img3()) img3().style.transform = ""; }));
+    let lx = 0;
+    st.addEventListener("pointerdown", e => { if (!st.classList.contains("is3d")) return; card._s.drag = true; lx = e.clientX; st.setPointerCapture(e.pointerId); });
+    st.addEventListener("pointermove", e => { if (card._s && card._s.drag) { card._s.ang += (e.clientX - lx) * 0.7; lx = e.clientX; } });
+    ["pointerup", "pointercancel"].forEach(ev => st.addEventListener(ev, () => { if (card._s) card._s.drag = false; }));
   });
   const dots = $("#dots");
   CONFIG.PRODUCTS.forEach(() => dots.appendChild(document.createElement("i")));
