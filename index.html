@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hoodie MCA cropped – Commander</title>
-<meta name="description" content="Hoodie MCA cropped, motif Mouloudia au dos. Gris ou noir, tailles S à XL. 3 500 DA. Commandez en quelques secondes.">
+<title>Hoodies MCA et USM Alger – Commander</title>
+<meta name="description" content="Hoodies MCA et USM Alger, motif au dos. Gris ou noir, tailles S à XL. Commandez en quelques secondes.">
 <meta name="theme-color" content="#0e6b3b">
-<meta property="og:title" content="Hoodie MCA cropped – 3 500 DA">
-<meta property="og:description" content="Motif Mouloudia au dos. Gris ou noir, tailles S à XL. Commandez en ligne.">
+<meta property="og:title" content="Hoodies MCA et USM Alger – Commandez en ligne">
+<meta property="og:description" content="Motif MCA ou USM Alger au dos. Gris ou noir, tailles S à XL. Commandez en ligne.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e6b3b'/%3E%3Cpath d='M12 52V30a20 20 0 0 1 40 0v22' fill='none' stroke='%23f4ecd6' stroke-width='5'/%3E%3Crect x='12' y='46' width='40' height='6' fill='%23c9283a'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="MCA%20hoodie%20gris%20dos.jpg">
@@ -44,6 +44,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero .sub{margin:6px 0 0;color:var(--muted)}
 .price{margin:12px 0 0;font:900 1.6rem/1 var(--display);color:var(--ink)}
 .price small{font:600 .9rem var(--font);color:var(--muted);margin-left:6px}
+
+/* Choix du modèle */
+.tabs{display:flex;gap:8px;margin:18px 0 0}
+.tabs button{flex:1;min-height:48px;padding:0 12px;border:2px solid var(--line);border-radius:var(--radius);background:var(--white);font-weight:800;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 
 /* Galerie */
 .gallery{margin-top:16px}
@@ -149,9 +154,10 @@ noscript p{padding:14px;background:#fde8ea;border-radius:8px;font-weight:600}
 <div class="stripe" aria-hidden="true"></div>
 
 <main class="wrap">
+  <div class="tabs" id="product-tabs" role="group" aria-label="Choisir le modèle"></div>
   <header class="hero">
-    <h1>Hoodie MCA cropped</h1>
-    <p class="sub">Motif Mouloudia imprimé au dos. Gris ou noir, du S au XL.</p>
+    <h1 id="hero-title">Hoodie MCA cropped</h1>
+    <p class="sub" id="hero-sub">Motif Mouloudia imprimé au dos. Gris ou noir, du S au XL.</p>
     <p class="price"><span id="hero-price">3 500 DA</span><small>par hoodie</small></p>
     <p class="ship-from" id="ship-from"></p>
   </header>
@@ -300,26 +306,40 @@ const CONFIG = {
   // "https://mca-commandes.votrenom.workers.dev"
   ORDER_ENDPOINT: "https://steep-river-f9c8produitdzworker.adamayouz27.workers.dev",
 
-  PRODUCT_NAME: "Hoodie MCA cropped",
-  PRICE_DA: 3500,
   MAX_QTY: 10,
-  SIZES: ["S", "M", "L", "XL"],
-
   DELIVERY: [
     { id: "domicile", label: "À domicile", needsAddress: true, fee: "home" },
     { id: "relais",   label: "Point relais (stop desk)", needsAddress: false, fee: "desk" }
   ],
-
-  // Photos par couleur. Pour la couleur noire, les photos sont dans le même dossier que index.html.
-  COLORS: [
-    { id: "gris", label: "Gris", hex: "#9a9a9a", photos: [
-      { src: "MCA%20hoodie%20gris%20dos.jpg", thumb: "MCA%20hoodie%20gris%20dos.jpg",
-        alt: "Hoodie gris vu de dos avec un grand motif Mouloudia Club d’Alger : écusson MCA 1921, vue d’Alger, stade et bannière « Depuis 1921 – Un lien éternel »." }
-    ]},
-    { id: "noir", label: "Noir", hex: "#1b1b1b", photos: [
-      { src: "MCA%20hoodie%20noir%20dos.jpg", thumb: "MCA%20hoodie%20noir%20dos.jpg",
-        alt: "Hoodie noir vu de dos avec le motif Mouloudia." }
-    ]}
+  // Un bloc par modèle. Pour ajouter un autre hoodie plus tard, copiez un bloc ci-dessous.
+  // Les photos sont dans le même dossier que index.html.
+  PRODUCTS: [
+    { id: "mca", short: "MCA", name: "Hoodie MCA cropped",
+      sub: "Motif Mouloudia imprimé au dos. Gris ou noir, du S au XL.",
+      price: 3500, sizes: ["S", "M", "L", "XL"],
+      colors: [
+        { id: "gris", label: "Gris", hex: "#9a9a9a", photos: [
+          { src: "MCA%20hoodie%20gris%20dos.jpg", thumb: "MCA%20hoodie%20gris%20dos.jpg",
+            alt: "Hoodie gris vu de dos avec un grand motif Mouloudia Club d’Alger : écusson MCA 1921, vue d’Alger, stade et bannière « Depuis 1921 – Un lien éternel »." }
+        ]},
+        { id: "noir", label: "Noir", hex: "#1b1b1b", photos: [
+          { src: "MCA%20hoodie%20noir%20dos.jpg", thumb: "MCA%20hoodie%20noir%20dos.jpg",
+            alt: "Hoodie noir vu de dos avec le motif Mouloudia." }
+        ]}
+      ]},
+    { id: "usma", short: "USMA", name: "Hoodie USM Alger",
+      sub: "Motif USM Alger imprimé au dos. Gris ou noir, du S au XL.",
+      price: 3500, sizes: ["S", "M", "L", "XL"],
+      colors: [
+        { id: "gris", label: "Gris", hex: "#9a9a9a", photos: [
+          { src: "USMA%20hoodie%20gris%20dos.jpg", thumb: "USMA%20hoodie%20gris%20dos.jpg",
+            alt: "Hoodie gris vu de dos avec un grand motif USM Alger : écusson USMA 1937, vue d’Alger et de la baie, supporters de Soustara et bannière « Depuis 1937 – Un lien éternel »." }
+        ]},
+        { id: "noir", label: "Noir", hex: "#1b1b1b", photos: [
+          { src: "USMA%20hoodie%20noir%20dos.jpg", thumb: "USMA%20hoodie%20noir%20dos.jpg",
+            alt: "Hoodie noir vu de dos avec le motif USM Alger : écusson USMA 1937 et bannière « Depuis 1937 – Un lien éternel »." }
+        ]}
+      ]}
   ]
 };
 /* ===================== fin des réglages ===================== */
@@ -390,7 +410,8 @@ const WILAYAS = [
 const COMMUNES = {"Adrar":["Adrar","Akabli","Aoulef","Bouda","Fenoughil","In Zghmir","Ouled Ahmed Timmi","Reggane","Sali","Sebaa","Tamantit","Tamest","Timekten","Tit","Tsabit","Zaouiet Kounta"],"Chlef":["Abou El Hassane","Ain Merane","Benairia","Beni  Bouattab","Beni Haoua","Beni Rached","Boukadir","Bouzeghaia","Breira","Chettia","Chlef","Dahra","El Hadjadj","El Karimia","El Marsa","Harchoun","Herenfa","Labiod Medjadja","Moussadek","Oued Fodda","Oued Goussine","Oued Sly","Ouled Abbes","Ouled Ben Abdelkader","Ouled Fares","Oum Drou","Sendjas","Sidi Abderrahmane","Sidi Akkacha","Sobha","Tadjena","Talassa","Taougrit","Tenes","Zeboudja"],"Laghouat":["Aflou","Ain Madhi","Ain Sidi Ali","Benacer Benchohra","Brida","El Assafia","El Beidha","El Ghicha","El Haouaita","Gueltat Sidi Saad","Hadj Mechri","Hassi Delaa","Hassi R'mel","Kheneg","Ksar El Hirane","Laghouat","Oued M'zi","Oued Morra","Sebgag","Sidi Bouzid","Sidi Makhlouf","Tadjemout","Tadjrouna","Taouiala"],"Oum El Bouaghi":["Ain Babouche","Ain Beida","Ain Diss","Ain Fekroun","Ain Kercha","Ain M'lila","Ain Zitoun","Behir Chergui","Berriche","Bir Chouhada","Dhalaa","El Amiria","El Belala","El Djazia","El Fedjoudj Boughrara Sa","El Harmilia","Fkirina","Hanchir Toumghani","Ksar Sbahi","Meskiana","Oued Nini","Ouled Gacem","Ouled Hamla","Ouled Zouai","Oum El Bouaghi","Rahia","Sigus","Souk Naamane","Zorg"],"Batna":["Ain Djasser","Ain Touta","Ain Yagout","Arris","Azil Abedelkader","Barika","Batna","Beni Foudhala El Hakania","Bitam","Boulhilat","Boumagueur","Boumia","Bouzina","Chemora","Chir","Djerma","Djezzar","El Hassi","El Madher","Fesdis","Foum Toub","Ghassira","Gosbat","Guigba","Hidoussa","Ichemoul","Inoughissen","Kimmel","Ksar Bellezma","Larbaa","Lazrou","Lemcene","M Doukal","Maafa","Menaa","Merouana","N Gaous","Oued Chaaba","Oued El Ma","Oued Taga","Ouled Ammar","Ouled Aouf","Ouled Fadel","Ouled Sellem","Ouled Si Slimane","Ouyoun El Assafir","Rahbat","Ras El Aioun","Sefiane","Seggana","Seriana","T Kout","Talkhamt","Taxlent","Tazoult","Teniet El Abed","Tighanimine","Tigharghar","Tilatou","Timgad","Zanet El Beida"],"Béjaïa":["Adekar","Ait R'zine","Ait-Smail","Akbou","Akfadou","Amalou","Amizour","Aokas","Barbacha","Bejaia","Beni Djellil","Beni K'sila","Beni-Mallikeche","Benimaouche","Boudjellil","Bouhamza","Boukhelifa","Chellata","Chemini","Darguina","Dra El Caid","El Kseur","Fenaia Il Maten","Feraoun","Ighil-Ali","Ighram","Kendira","Kherrata","Leflaye","M'cisna","Melbou","Oued Ghir","Ouzellaguen","Seddouk","Sidi Ayad","Sidi-Aich","Smaoun","Souk El Tenine","Souk Oufella","Tala Hamza","Tamokra","Tamridjet","Taourit Ighil","Taskriout","Tazmalt","Tibane","Tichy","Tifra","Timezrit","Tinebdar","Tizi-N'berber","Toudja"],"Biskra":["Ain Naga","Ain Zaatout","Biskra","Bordj Ben Azzouz","Bouchakroun","Branis","Chetma","Djemorah","El Feidh","El Ghrous","El Hadjab","El Haouch","El Kantara","El Outaya","Foughala","Khenguet Sidi Nadji","Lichana","Lioua","M'chouneche","M'lili","Mekhadma","Meziraa","Oumache","Ourlal","Sidi Okba","Tolga","Zeribet El Oued"],"Béchar":["Abadla","Bechar","Beni-Ounif","Boukais","Erg-Ferradj","Kenadsa","Lahmar","Machraa-Houari-Boumediene","Meridja","Mogheul","Tabelbala","Taghit"],"Blida":["Ain Romana","Beni Mered","Beni-Tamou","Benkhelil","Blida","Bouarfa","Boufarik","Bougara","Bouinan","Chebli","Chiffa","Chrea","Djebabra","El-Affroun","Guerrouaou","Hammam Elouane","Larbaa","Meftah","Mouzaia","Oued  Djer","Oued El Alleug","Ouled Slama","Ouled Yaich","Souhane","Soumaa"],"Bouira":["Aghbalou","Ahl El Ksar","Ain El Hadjar","Ain Laloui","Ain Turk","Ain-Bessem","Ait Laaziz","Aomar","Ath Mansour","Bechloul","Bir Ghbalou","Bordj Okhriss","Bouderbala","Bouira","Boukram","Chorfa","Dechmia","Dirah","Djebahia","El Adjiba","El Asnam","El Hachimia","El Khabouzia","El-Hakimia","El-Mokrani","Guerrouma","Hadjera Zerga","Haizer","Hanif","Kadiria","Lakhdaria","M Chedallah","Maala","Maamora","Mezdour","Oued El Berdi","Ouled Rached","Raouraoua","Ridane","Saharidj","Souk El Khemis","Sour El Ghozlane","Taghzout","Taguedite","Z'barbar (El Isseri )"],"Tamanrasset":["Abelsa","Ain Amguel","Idles","Tamanrasset","Tazrouk"],"Tébessa":["Ain Zerga","Bedjene","Bekkaria","Bir Dheheb","Bir Mokkadem","Bir-El-Ater","Boukhadra","Boulhaf Dyr","Cheria","El Kouif","El Malabiod","El Meridj","El Mezeraa","El Ogla","El Ogla El Malha","El-Aouinet","El-Houidjbet","Ferkane","Guorriguer","Hammamet","Morsott","Negrine","Ouenza","Oum Ali","Saf Saf El Ouesra","Stah Guentis","Tebessa","Telidjen"],"Tlemcen":["Ain Fetah","Ain Fezza","Ain Ghoraba","Ain Kebira","Ain Nehala","Ain Tellout","Ain Youcef","Amieur","Azail","Bab El Assa","Beni Bahdel","Beni Boussaid","Beni Khellad","Beni Mester","Beni Ouarsous","Beni Smiel","Beni Snous","Bensekrane","Bouhlou","Bouihi","Chetouane","Dar Yaghmoracen","Djebala","El Aricha","El Fehoul","El Gor","Fellaoucene","Ghazaouet","Hammam Boughrara","Hennaya","Honnaine","M'sirda Fouaga","Maghnia","Mansourah","Marsa Ben M'hidi","Nedroma","Oued Lakhdar","Ouled Mimoun","Ouled Riyah","Remchi","Sabra","Sebbaa Chioukh","Sebdou","Sidi Abdelli","Sidi Djillali","Sidi Medjahed","Souahlia","Souani","Souk Tleta","Terny Beni Hediel","Tianet","Tlemcen","Zenata"],"Tiaret":["Ain Bouchekif","Ain Deheb","Ain Dzarit","Ain El Hadid","Ain Kermes","Bougara","Chehaima","Dahmouni","Djebilet Rosfa","Djillali Ben Amar","Faidja","Frenda","Guertoufa","Hamadia","Ksar Chellala","Madna","Mahdia","Mechraa Safa","Medrissa","Medroussa","Meghila","Mellakou","Nadorah","Naima","Oued Lilli","Rahouia","Rechaiga","Sebaine","Sebt","Serghine","Si Abdelghani","Sidi Abderrahmane","Sidi Ali Mellal","Sidi Bakhti","Sidi Hosni","Sougueur","Tagdempt","Takhemaret","Tiaret","Tidda","Tousnina","Zmalet El Emir Abdelkade"],"Tizi Ouzou":["Abi-Youcef","Aghribs","Agouni-Gueghrane","Ain-El-Hammam","Ain-Zaouia","Ait Aggouacha","Ait Bouaddou","Ait Boumahdi","Ait Khellili","Ait Yahia Moussa","Ait-Aissa-Mimoun","Ait-Chafaa","Ait-Mahmoud","Ait-Oumalou","Ait-Toudert","Ait-Yahia","Akbil","Akerrou","Assi-Youcef","Azazga","Azeffoun","Beni Zmenzer","Beni-Aissi","Beni-Douala","Beni-Yenni","Beni-Zikki","Boghni","Boudjima","Bounouh","Bouzeguene","Draa-Ben-Khedda","Draa-El-Mizan","Freha","Frikat","Iboudrarene","Idjeur","Iferhounene","Ifigha","Iflissen","Illilten","Illoula Oumalou","Imsouhal","Irdjen","Larbaa Nath Irathen","M'kira","Maatkas","Makouda","Mechtras","Mekla","Mizrana","Ouacif","Ouadhias","Ouaguenoun","Sidi Namane","Souama","Souk-El-Tenine","Tadmait","Tigzirt","Timizart","Tirmitine","Tizi N'tleta","Tizi-Gheniff","Tizi-Ouzou","Tizi-Rached","Yakourene","Yatafene","Zekri"],"Alger":["Ain Benian","Ain Taya","Alger Centre","Bab El Oued","Bab Ezzouar","Baba Hassen","Bachedjerah","Baraki","Ben Aknoun","Beni Messous","Bir Mourad Rais","Bir Touta","Birkhadem","Bologhine Ibnou Ziri","Bordj El Bahri","Bordj El Kiffan","Bourouba","Bouzareah","Casbah","Cheraga","Dar El Beida","Dely Ibrahim","Djasr Kasentina","Douira","Draria","El Achour","El Biar","El Harrach","El Madania","El Magharia","El Marsa","El Mouradia","Hammamet","Herraoua","Hussein Dey","Hydra","Khraissia","Kouba","Les Eucalyptus","Maalma","Mohamed Belouzdad","Mohammadia","Oued Koriche","Oued Smar","Ouled Chebel","Ouled Fayet","Rahmania","Rais Hamidou","Reghaia","Rouiba","Sehaoula","Sidi M'hamed","Sidi Moussa","Souidania","Staoueli","Tessala El Merdja","Zeralda"],"Djelfa":["Ain Chouhada","Ain El Ibel","Ain Fekka","Ain Maabed","Ain Oussera","Amourah","Benhar","Benyagoub","Birine","Bouira Lahdab","Charef","Dar Chioukh","Deldoul","Djelfa","Douis","El Guedid","El Idrissia","El Khemis","Faidh El Botma","Guernini","Guettara","Had Sahary","Hassi Bahbah","Hassi El Euch","Hassi Fedoul","M'liliha","Messaad","Moudjebara","Oum Laadham","Sed Rahal","Selmana","Sidi Baizid","Sidi Laadjel","Taadmit","Zaafrane","Zaccar"],"Jijel":["Bordj T'har","Boudria Beniyadjis","Bouraoui Belhadef","Boussif Ouled Askeur","Chahna","Chekfa","Djemaa Beni Habibi","Djimla","El Ancer","El Aouana","El Kennar Nouchfi","El Milia","Emir Abdelkader","Erraguene Souissi","Ghebala","Jijel","Kaous","Khiri Oued Adjoul","Oudjana","Ouled Rabah","Ouled Yahia Khadrouch","Selma Benziada","Settara","Sidi Abdelaziz","Sidi Marouf","Taher","Texenna","Ziama Mansouriah"],"Sétif":["Ain Abessa","Ain Arnat","Ain Azel","Ain El Kebira","Ain Lahdjar","Ain Oulmene","Ain-Legradj","Ain-Roua","Ain-Sebt","Ait Naoual Mezada","Ait-Tizi","Amoucha","Babor","Bazer-Sakra","Beidha Bordj","Bellaa","Beni Chebana","Beni Fouda","Beni Ourtilane","Beni Oussine","Beni-Aziz","Beni-Mouhli","Bir Haddada","Bir-El-Arch","Bouandas","Bougaa","Bousselam","Boutaleb","Dehamcha","Djemila","Draa-Kebila","El Eulma","El Ouricia","El-Ouldja","Guellal","Guelta Zerka","Guenzet","Guidjel","Hamam Soukhna","Hamma","Hammam Guergour","Harbil","Kasr El Abtal","Maaouia","Maouaklane","Mezloug","Oued El Bared","Ouled Addouane","Ouled Sabor","Ouled Si Ahmed","Ouled Tebben","Rosfa","Salah Bey","Serdj-El-Ghoul","Setif","Tachouda","Tala-Ifacene","Taya","Tella","Tizi N'bechar"],"Saïda":["Ain El Hadjar","Ain Sekhouna","Ain Soltane","Doui Thabet","El Hassasna","Hounet","Maamora","Moulay Larbi","Ouled Brahim","Ouled Khaled","Saida","Sidi Ahmed","Sidi Amar","Sidi Boubekeur","Tircine","Youb"],"Skikda":["Ain Bouziane","Ain Charchar","Ain Kechra","Ain Zouit","Azzaba","Bekkouche Lakhdar","Ben Azzouz","Beni Bechir","Beni Oulbane","Beni Zid","Bin El Ouiden","Bouchetata","Cheraia","Collo","Djendel Saadi Mohamed","El Arrouch","El Ghedir","El Hadaiek","El Marsa","Emjez Edchich","Es Sebt","Filfila","Hammadi Krouma","Kanoua","Kerkara","Khenag Maoune","Oued Zhour","Ouldja Boulbalout","Ouled Attia","Ouled Habbaba","Oum Toub","Ramdane Djamel","Salah Bouchaour","Sidi Mezghiche","Skikda","Tamalous","Zerdezas","Zitouna"],"Sidi Bel Abbès":["Ain El Berd","Ain Kada","Ain Thrid","Ain Tindamine","Ain- Adden","Amarnas","Bedrabine El Mokrani","Belarbi","Ben Badis","Benachiba Chelia","Bir El Hammam","Boudjebaa El Bordj","Boukhanefis","Chetouane Belaila","Dhaya","El Hacaiba","Hassi Dahou","Hassi Zahana","Lamtar","M'cid","Makedra","Marhoum","Merine","Mezaourou","Mostefa  Ben Brahim","Moulay Slissen","Oued Sebaa","Oued Sefioun","Oued Taourira","Ras El Ma","Redjem Demouche","Sehala Thaoura","Sfisef","Sidi Ali Benyoub","Sidi Ali Boussidi","Sidi Bel-Abbes","Sidi Brahim","Sidi Chaib","Sidi Dahou Zairs","Sidi Hamadouche","Sidi Khaled","Sidi Lahcene","Sidi Yacoub","Tabia","Taoudmout","Tefessour","Teghalimet","Telagh","Tenira","Tessala","Tilmouni","Zerouala"],"Annaba":["Ain El Berda","Annaba","Berrahal","Chetaibi","Cheurfa","El Bouni","El Eulma","El Hadjar","Oued El Aneb","Seraidi","Sidi Amar","Treat"],"Guelma":["Ain Ben Beida","Ain Larbi","Ain Makhlouf","Ain Regada","Ain Sandel","Belkheir","Bendjarah","Beni Mezline","Bordj Sabath","Bou Hachana","Bou Hamdane","Bouati Mahmoud","Bouchegouf","Boumahra Ahmed","Dahouara","Djeballah Khemissi","El Fedjoudj","Guelaat Bou Sbaa","Guelma","Hammam Debagh","Hammam N'bail","Heliopolis","Houari Boumedienne","Khezaras","Medjez Amar","Medjez Sfa","Nechmaya","Oued Cheham","Oued Ferragha","Oued Zenati","Ras El Agba","Roknia","Sellaoua Announa","Tamlouka"],"Constantine":["Ain Abid","Ain Smara","Ben Badis","Beni Hamidane","Constantine","Didouche Mourad","El Khroub","Hamma Bouziane","Ibn Ziad","Messaoud Boudjeriou","Ouled Rahmoun","Zighoud Youcef"],"Médéa":["Ain Boucif","Ain Ouksir","Aissaouia","Aziz","Baata","Ben Chicao","Beni Slimane","Berrouaghia","Bir Ben Laabed","Boghar","Bouaiche","Bouaichoune","Bouchrahil","Boughzoul","Bouskene","Chabounia","Chelalet El Adhaoura","Cheniguel","Derrag","Djouab","Draa Esmar","El Azizia","El Guelbelkebir","El Hamdania","El Haoudane","El Omaria","El Ouinet","Hannacha","Kef Lakhdar","Khams Djouamaa","Ksar El Boukhari","M'fatha","Maghraoua","Medea","Medjebar","Mezerana","Mihoub","Ouamri","Oued Harbil","Ouled Antar","Ouled Bouachra","Ouled Brahim","Ouled Deid","Ouled Emaaraf","Ouled Hellal","Oum El Djellil","Ouzera","Rebaia","Saneg","Sedraya","Seghouane","Si Mahdjoub","Sidi Demed","Sidi Naamane","Sidi Rabie","Sidi Zahar","Sidi Ziane","Souagui","Tablat","Tafraout","Tamesguida","Tizi Mahdi","Tletat Ed Douair","Zoubiria"],"Mostaganem":["Achaacha","Ain-Boudinar","Ain-Nouissy","Ain-Sidi Cherif","Ain-Tedles","Benabdelmalek Ramdane","Bouguirat","Fornaka","Hadjadj","Hassi Mameche","Hassiane","Khadra","Kheir-Eddine","Mansourah","Mazagran","Mesra","Mostaganem","Nekmaria","Oued El Kheir","Ouled Boughalem","Ouled-Maalah","Safsaf","Sayada","Sidi Ali","Sidi Belaattar","Sidi-Lakhdar","Sirat","Souaflia","Sour","Stidia","Tazgait","Touahria"],"M’Sila":["Ain El Hadjel","Ain El Melh","Ain Fares","Ain Khadra","Ain Rich","Belaiba","Ben Srour","Beni Ilmane","Benzouh","Berhoum","Bir Foda","Bou Saada","Bouti Sayeh","Chellal","Dehahna","Djebel Messaad","El Hamel","El Houamed","Hammam Dalaa","Khettouti Sed-El-Jir","Khoubana","M'cif","M'sila","M'tarfa","Maadid","Maarif","Magra","Medjedel","Menaa","Mohamed Boudiaf","Ouanougha","Ouled Addi Guebala","Ouled Derradj","Ouled Madhi","Ouled Mansour","Ouled Sidi Brahim","Ouled Slimane","Oulteme","Sidi Aissa","Sidi Ameur","Sidi Hadjeres","Sidi M'hamed","Slim","Souamaa","Tamsa","Tarmount","Zarzour"],"Mascara":["Ain Fares","Ain Fekan","Ain Ferah","Ain Frass","Alaimia","Aouf","Benian","Bou Henni","Bouhanifia","Chorfa","El Bordj","El Gaada","El Ghomri","El Gueitena","El Hachem","El Keurt","El Mamounia","El Menaouer","Ferraguig","Froha","Gharrous","Ghriss","Guerdjoum","Hacine","Khalouia","Makhda","Maoussa","Mascara","Matemore","Mocta-Douz","Mohammadia","Nesmot","Oggaz","Oued El Abtal","Oued Taria","Ras El Ain Amirouche","Sedjerara","Sehailia","Sidi Abdeldjebar","Sidi Abdelmoumene","Sidi Boussaid","Sidi Kada","Sig","Tighennif","Tizi","Zahana","Zelamta"],"Ouargla":["Ain Beida","El Borma","Hassi Ben Abdellah","Hassi Messaoud","N'goussa","Ouargla","Rouissat","Sidi Khouiled"],"Oran":["Ain Biya","Ain Kerma","Ain Turk","Arzew","Ben Freha","Bethioua","Bir El Djir","Boufatis","Bousfer","Boutlelis","El Ancor","El Braya","El Kerma","Es Senia","Gdyel","Hassi Ben Okba","Hassi Bounif","Hassi Mefsoukh","Marsat El Hadjadj","Mers El Kebir","Messerghin","Oran","Oued Tlelat","Sidi Ben Yebka","Sidi Chami","Tafraoui"],"El Bayadh":["Ain El Orak","Arbaouat","Boualem","Bougtoub","Boussemghoun","Brezina","Cheguig","Chellala","El Bayadh","El Bnoud","El Kheiter","El Mehara","Ghassoul","Kef El Ahmar","Krakda","Labiodh Sidi Cheikh","Rogassa","Sidi Ameur","Sidi Slimane","Sidi Tiffour","Stitten","Tousmouline"],"Illizi":["Bordj Omar Driss","Debdeb","Illizi","In Amenas"],"Bordj Bou Arréridj":["Ain Taghrout","Ain Tesra","B. B. Arreridj","Belimour","Ben Daoud","Bir Kasdali","Bordj Ghedir","Bordj Zemmoura","Colla","Djaafra","El Achir","El Annasseur","El Euch","El M'hir","El Main","Elhammadia","Ghailasa","Haraza","Hasnaoua","Khelil","Ksour","Mansoura","Medjana","Ouled Brahem","Ouled Dahmane","Ouled Sidi-Brahim","Rabta","Ras El Oued","Sidi-Embarek","Taglait","Tassamert","Tefreg","Teniet En Nasr","Tixter"],"Boumerdès":["Afir","Ammal","Baghlia","Ben Choud","Beni Amrane","Bordj Menaiel","Boudouaou","Boudouaou El Bahri","Boumerdes","Bouzegza Keddara","Chabet El Ameur","Corso","Dellys","Djinet","El Kharrouba","Hammedi","Isser","Khemis El Khechna","Larbatache","Leghata","Naciria","Ouled Aissa","Ouled Hedadj","Ouled Moussa","Si Mustapha","Sidi Daoud","Souk El Had","Taourga","Thenia","Tidjelabine","Timezrit","Zemmouri"],"El Tarf":["Ain El Assel","Ain Kerma","Asfour","Ben M Hidi","Berrihane","Besbes","Bougous","Bouhadjar","Bouteldja","Chebaita Mokhtar","Chefia","Chihani","Drean","Echatt","El Aioun","El Kala","El Tarf","Hammam Beni Salah","Lac Des Oiseaux","Oued Zitoun","Raml Souk","Souarekh","Zerizer","Zitouna"],"Tindouf":["Oum El Assel","Tindouf"],"Tissemsilt":["Ammari","Beni Chaib","Beni Lahcene","Bordj Bounaama","Bordj El Emir Abdelkader","Boucaid","Khemisti","Larbaa","Lardjem","Layoune","Lazharia","Maacem","Melaab","Ouled Bessam","Sidi Abed","Sidi Boutouchent","Sidi Lantri","Sidi Slimane","Tamellahet","Theniet El Had","Tissemsilt","Youssoufia"],"El Oued":["Bayadha","Ben Guecha","Debila","Douar El Maa","El Ogla","El-Oued","Guemar","Hamraia","Hassani Abdelkrim","Hassi Khalifa","Kouinine","Magrane","Mih Ouansa","Nakhla","Oued El Alenda","Ourmes","Reguiba","Robbah","Sidi Aoun","Taghzout","Taleb Larbi","Trifaoui"],"Khenchela":["Ain Touila","Babar","Baghai","Bouhmama","Chechar","Chelia","Djellal","El Hamma","El Mahmal","El Oueldja","Ensigha","Kais","Khenchela","Khirane","M'sara","M'toussa","Ouled Rechache","Remila","Tamza","Taouzianat","Yabous"],"Souk Ahras":["Ain Soltane","Ain Zana","Bir Bouhouche","Drea","Haddada","Hanencha","Khedara","Khemissa","M'daourouche","Machroha","Merahna","Oued Kebrit","Ouillen","Ouled Driss","Ouled Moumen","Oum El Adhaim","Ragouba","Safel El Ouiden","Sedrata","Sidi Fredj","Souk Ahras","Taoura","Terraguelt","Tiffech","Zaarouria","Zouabi"],"Tipaza":["Aghbal","Ahmer El Ain","Ain Tagourait","Attatba","Beni Mileuk","Bou Haroun","Bou Ismail","Bourkika","Chaiba","Cherchell","Damous","Douaouda","Fouka","Gouraya","Hadjout","Hadjret Ennous","Khemisti","Kolea","Larhat","Menaceur","Merad","Messelmoun","Nador","Sidi Ghiles","Sidi Rached","Sidi Semiane","Sidi-Amar","Tipaza"],"Mila":["Ahmed Rachedi","Ain Beida Harriche","Ain Mellouk","Ain Tine","Amira Arres","Benyahia Abderrahmane","Bouhatem","Chelghoum Laid","Chigara","Derrahi Bousselah","El Ayadi Barbes","El Mechira","Ferdjioua","Grarem Gouga","Hamala","Mila","Minar Zarza","Oued Athmenia","Oued Endja","Oued Seguen","Ouled Khalouf","Rouached","Sidi Khelifa","Sidi Merouane","Tadjenanet","Tassadane Haddada","Tassala Lematai","Teleghma","Terrai Bainen","Tiberguent","Yahia Beniguecha","Zeghaia"],"Aïn Defla":["Ain-Benian","Ain-Bouyahia","Ain-Defla","Ain-Lechiakh","Ain-Soltane","Ain-Torki","Arib","Bathia","Belaas","Ben Allal","Bir-Ould-Khelifa","Birbouche","Bordj-Emir-Khaled","Boumedfaa","Bourached","Djelida","Djemaa Ouled Cheikh","Djendel","El-Abadia","El-Amra","El-Attaf","El-Maine","Hammam-Righa","Hassania","Hoceinia","Khemis-Miliana","Mekhatria","Miliana","Oued Chorfa","Oued Djemaa","Rouina","Sidi-Lakhdar","Tacheta Zegagha","Tarik-Ibn-Ziad","Tiberkanine","Zeddine"],"Naâma":["Ain Ben Khelil","Ain Sefra","Asla","Djenienne Bourezg","El Biodh","Kasdir","Makmen Ben Amar","Mecheria","Moghrar","Naama","Sfissifa","Tiout"],"Aïn Témouchent":["Aghlal","Ain El Arbaa","Ain Kihal","Ain Temouchent","Ain Tolba","Aoubellil","Beni Saf","Bouzedjar","Chaabat El Ham","Chentouf","El Amria","El Maleh","El Messaid","Emir Abdelkader","Hammam Bou Hadjar","Hassasna","Hassi El Ghella","Oued Berkeche","Oued Sebbah","Ouled Boudjemaa","Ouled Kihal","Oulhaca El Gheraba","Sidi Ben Adda","Sidi Boumediene","Sidi Ouriache","Sidi Safi","Tamzoura","Terga"],"Ghardaïa":["Berriane","Bounoura","Dhayet Bendhahoua","El Atteuf","El Guerrara","Ghardaia","Mansoura","Metlili","Sebseb","Zelfana"],"Relizane":["Ain Rahma","Ain-Tarek","Ammi Moussa","Belaassel Bouzagza","Bendaoud","Beni Dergoun","Beni Zentis","Dar Ben Abdelah","Djidiouia","El H'madna","El Hassi","El Ouldja","El-Guettar","El-Matmar","Had Echkalla","Hamri","Kalaa","Lahlef","Mazouna","Mediouna","Mendes","Merdja Sidi Abed","Ouarizane","Oued El Djemaa","Oued Essalem","Oued-Rhiou","Ouled Aiche","Ouled Sidi Mihoub","Ramka","Relizane","Sidi Khettab","Sidi Lazreg","Sidi M'hamed Benali","Sidi M'hamed Benaouda","Sidi Saada","Souk El Had","Yellel","Zemmoura"],"Timimoun":["Aougrout","Charouine","Deldoul","Ksar Kaddour","Metarfa","Ouled Aissa","Ouled Said","Talmine","Timimoun","Tinerkouk"],"Bordj Badji Mokhtar":["Bordj Badji Mokhtar","Timiaouine"],"Ouled Djellal":["Besbes","Chaiba","Doucen","Ouled Djellal","Ras El Miad","Sidi Khaled"],"Béni Abbès":["Beni-Abbes","Beni-Ikhlef","El Ouata","Igli","Kerzaz","Ksabi","Ouled-Khodeir","Tamtert","Timoudi"],"In Salah":["Ain Salah","Foggaret Ezzoua","Inghar"],"In Guezzam":["Ain Guezzam","Tin Zouatine"],"Touggourt":["Benaceur","Blidet Amor","El Alia","El-Hadjira","M'naguer","Megarine","Nezla","Sidi Slimane","Taibet","Tebesbest","Temacine","Touggourt","Zaouia El Abidia"],"El M’Ghair":["Djamaa","El-M'ghaier","M'rara","Oum Touyour","Sidi Amrane","Sidi Khelil","Still","Tenedla"],"El Meniaa":["El Meniaa","Hassi Fehal","Hassi Gara"]};
 
 const $ = (s, r = document) => r.querySelector(s);
-const colorById = id => CONFIG.COLORS.find(c => c.id === id);
+const productById = id => CONFIG.PRODUCTS.find(p => p.id === id);
+const colorById = (pid, cid) => productById(pid).colors.find(c => c.id === cid);
 const fmt = (n, sep = "\u00A0") => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep) + sep + "DA";
 const clean = s => s.replace(/\s+/g, " ").trim();
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
@@ -400,7 +421,8 @@ WILAYA_BY_KEY["mghair"] = WILAYA_BY_KEY["elmghair"];
 WILAYA_BY_KEY["meniaa"] = WILAYA_BY_KEY["elmeniaa"];
 
 /* ---------- Galerie ---------- */
-let currentColor = CONFIG.COLORS[0].id;
+let currentProduct = CONFIG.PRODUCTS[0].id;
+let currentColor = CONFIG.PRODUCTS[0].colors[0].id;
 const stage = $("#stage"), thumbs = $("#thumbs");
 
 function showPhoto(color, index) {
@@ -421,9 +443,10 @@ function showPhoto(color, index) {
   thumbs.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", i === index ? "true" : "false"));
 }
 
-function setGallery(colorId) {
+function setGallery(productId, colorId) {
+  currentProduct = productId;
   currentColor = colorId;
-  const color = colorById(colorId);
+  const color = colorById(productId, colorId);
   thumbs.innerHTML = "";
   if (color.photos.length > 1) {
     color.photos.forEach((p, i) => {
@@ -439,20 +462,53 @@ function setGallery(colorId) {
   }
   showPhoto(color, 0);
 }
-
+function renderHero() {
+  const p = productById(currentProduct);
+  $("#hero-title").textContent = p.name;
+  $("#hero-sub").textContent = p.sub;
+  $("#hero-price").innerHTML = fmt(p.price);
+  document.title = p.name + " – Commander";
+  $("#product-tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === currentProduct ? "true" : "false"));
+}
+function selectProduct(pid) {
+  const p = productById(pid);
+  if (itemsEl.children.length === 1) {
+    const el = itemsEl.firstElementChild;
+    const id = el.dataset.id;
+    el.querySelector(`input[name="model-${id}"][value="${pid}"]`).checked = true;
+    fillOptions(el, pid);
+  }
+  setGallery(pid, p.colors[0].id);
+  renderHero();
+  update();
+}
 /* ---------- Articles ---------- */
 const itemsEl = $("#items");
 let itemSeq = 0;
 
-function itemTemplate(n, id, first) {
-  const colors = CONFIG.COLORS.map((c, i) =>
-    `<label class="opt"><input type="radio" name="color-${id}" value="${c.id}" ${i === 0 ? "checked" : ""}><span><i class="dot" style="background:${c.hex}"></i>${c.label}</span></label>`).join("");
-  const sizes = CONFIG.SIZES.map(s =>
-    `<label class="opt"><input type="radio" name="size-${id}" value="${s}"><span>${s}</span></label>`).join("");
+function colorOptsHTML(id, p, selected) {
+  return p.colors.map(c =>
+    `<label class="opt"><input type="radio" name="color-${id}" value="${c.id}" ${c.id === selected ? "checked" : ""}><span><i class="dot" style="background:${c.hex}"></i>${c.label}</span></label>`).join("");
+}
+function sizeOptsHTML(id, p, selected) {
+  return p.sizes.map(s =>
+    `<label class="opt"><input type="radio" name="size-${id}" value="${s}" ${s === selected ? "checked" : ""}><span>${s}</span></label>`).join("");
+}
+function fillOptions(el, pid) {
+  const id = el.dataset.id, p = productById(pid);
+  const size = (el.querySelector(`input[name="size-${id}"]:checked`) || {}).value;
+  $(".color-opts", el).innerHTML = colorOptsHTML(id, p, p.colors[0].id);
+  $(".size-opts", el).innerHTML = sizeOptsHTML(id, p, size);
+}
+function itemTemplate(n, id, first, pid) {
+  const p = productById(pid);
+  const models = CONFIG.PRODUCTS.map(m =>
+    `<label class="opt"><input type="radio" name="model-${id}" value="${m.id}" ${m.id === pid ? "checked" : ""}><span>${m.short}</span></label>`).join("");
   return `
     <div class="item-head"><b class="item-title">Article ${n}</b>${first ? "" : `<button type="button" class="link-btn" data-remove>Retirer</button>`}</div>
-    <div class="field" role="radiogroup" aria-label="Couleur de l’article ${n}"><span class="lab">Couleur</span><div class="opts">${colors}</div></div>
-    <div class="field" role="radiogroup" aria-label="Taille de l’article ${n}" aria-describedby="err-size-${id}"><span class="lab">Taille</span><div class="opts">${sizes}</div>
+    <div class="field" role="radiogroup" aria-label="Modèle de l’article ${n}"><span class="lab">Modèle</span><div class="opts">${models}</div></div>
+    <div class="field" role="radiogroup" aria-label="Couleur de l’article ${n}"><span class="lab">Couleur</span><div class="opts color-opts">${colorOptsHTML(id, p, p.colors[0].id)}</div></div>
+    <div class="field" role="radiogroup" aria-label="Taille de l’article ${n}" aria-describedby="err-size-${id}"><span class="lab">Taille</span><div class="opts size-opts">${sizeOptsHTML(id, p, "")}</div>
       <p class="error" id="err-size-${id}">Choisissez une taille.</p></div>
     <div class="field"><label for="qty-${id}">Quantité</label>
       <div class="qty"><button type="button" data-minus aria-label="Diminuer la quantité">−</button>
@@ -460,13 +516,12 @@ function itemTemplate(n, id, first) {
       <button type="button" data-plus aria-label="Augmenter la quantité">+</button></div></div>
     <p class="line-total"></p>`;
 }
-
 function addItem() {
   const id = ++itemSeq;
   const el = document.createElement("div");
   el.className = "item";
   el.dataset.id = id;
-  el.innerHTML = itemTemplate(itemsEl.children.length + 1, id, itemsEl.children.length === 0);
+  el.innerHTML = itemTemplate(itemsEl.children.length + 1, id, itemsEl.children.length === 0, currentProduct);
   itemsEl.appendChild(el);
   renumber(); update();
 }
@@ -479,12 +534,13 @@ function renumber() {
 
 function readItem(el) {
   const id = el.dataset.id;
+  const product = (el.querySelector(`input[name="model-${id}"]:checked`) || {}).value;
   const color = (el.querySelector(`input[name="color-${id}"]:checked`) || {}).value;
   const size = (el.querySelector(`input[name="size-${id}"]:checked`) || {}).value || "";
   let qty = parseInt($(`#qty-${id}`).value, 10);
   if (!qty || qty < 1) qty = 1;
   if (qty > CONFIG.MAX_QTY) qty = CONFIG.MAX_QTY;
-  return { id, color, size, qty };
+  return { id, product, color, size, qty };
 }
 
 itemsEl.addEventListener("click", e => {
@@ -497,7 +553,13 @@ itemsEl.addEventListener("click", e => {
   update();
 });
 itemsEl.addEventListener("change", e => {
-  if (e.target.name && e.target.name.startsWith("color-")) setGallery(e.target.value);
+  const item = e.target.closest(".item");
+  if (e.target.name && e.target.name.startsWith("model-")) {
+    fillOptions(item, e.target.value);
+    setGallery(e.target.value, productById(e.target.value).colors[0].id);
+    renderHero();
+  }
+  if (e.target.name && e.target.name.startsWith("color-")) setGallery(readItem(item).product, e.target.value);
   if (e.target.type === "radio" && e.target.name.startsWith("size-")) {
     $("#err-size-" + e.target.name.split("-")[1]).classList.remove("on");
   }
@@ -571,7 +633,8 @@ const prettyPhone = p => p.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})$/, "$1 $2 $3 $
 function totals() {
   const items = [...itemsEl.children].map(readItem);
   const qty = items.reduce((s, i) => s + i.qty, 0);
-  return { items, qty, total: qty * CONFIG.PRICE_DA };
+  const total = items.reduce((s, i) => s + i.qty * productById(i.product).price, 0);
+  return { items, qty, total };
 }
 
 function shipping() {
@@ -607,7 +670,7 @@ function update() {
   $("#count").textContent = "(" + t.qty + (t.qty > 1 ? " hoodies)" : " hoodie)");
   t.items.forEach(i => {
     const el = itemsEl.querySelector(`.item[data-id="${i.id}"] .line-total`);
-    if (el) el.textContent = i.qty + " × " + fmt(CONFIG.PRICE_DA) + " = " + fmt(i.qty * CONFIG.PRICE_DA);
+    if (el) { const pr = productById(i.product).price; el.textContent = i.qty + " × " + fmt(pr) + " = " + fmt(i.qty * pr); }
   });
 }
 
@@ -667,7 +730,7 @@ let orderRef = null;
 
 function buildPayload() {
   const t = totals(), sh = shipping(), d = selectedDelivery();
-  if (!orderRef) orderRef = "MCA-" + Date.now().toString(36).slice(-5).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
+  if (!orderRef) orderRef = "CMD-" + Date.now().toString(36).slice(-5).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
   return {
     ref: orderRef,
     website: $("#website").value,
@@ -678,7 +741,7 @@ function buildPayload() {
     delivery: d.label,
     address: d.needsAddress ? clean($("#adresse").value) : "",
     notes: clean($("#notes").value),
-    items: t.items.map(i => ({ color: colorById(i.color).label, size: i.size, qty: i.qty })),
+    items: t.items.map(i => { const p = productById(i.product); return { product: p.name, color: colorById(i.product, i.color).label + " (" + p.short + ")", size: i.size, qty: i.qty }; }),
     subtotal: t.total,
     shipping: sh.fee,
     total: sh.fee !== null ? t.total + sh.fee : null
@@ -734,7 +797,13 @@ sendBtn.addEventListener("click", async () => {
 
 /* ---------- Démarrage ---------- */
 (function init() {
-  $("#hero-price").innerHTML = fmt(CONFIG.PRICE_DA);
+  const tabsEl = $("#product-tabs");
+  CONFIG.PRODUCTS.forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.id = p.id; b.textContent = p.short;
+    b.addEventListener("click", () => selectProduct(p.id));
+    tabsEl.appendChild(b);
+  });
   const allFees = WILAYAS.flatMap(w => [w.home, w.desk]).filter(f => typeof f === "number");
   $("#ship-from").textContent = "+ livraison selon votre wilaya, de " + fmt(Math.min(...allFees)) + " à " + fmt(Math.max(...allFees));
   const rowsEl = $("#tarifs-rows");
@@ -747,7 +816,8 @@ sendBtn.addEventListener("click", async () => {
   drawRows("");
   $("#filtre").addEventListener("input", e => drawRows(e.target.value));
   refreshCommunes();
-  setGallery(currentColor);
+  setGallery(currentProduct, currentColor);
+  renderHero();
   addItem();
   $("#adresse-field").hidden = !selectedDelivery().needsAddress;
   update();
