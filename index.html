@@ -10,7 +10,7 @@
 <meta property="og:description" content="Motif MCA ou USM Alger au dos. Gris ou noir, tailles S à XL. Commandez en ligne.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e6b3b'/%3E%3Cpath d='M12 52V30a20 20 0 0 1 40 0v22' fill='none' stroke='%23f4ecd6' stroke-width='5'/%3E%3Crect x='12' y='46' width='40' height='6' fill='%23c9283a'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="MCA%20hoodie%20gris%20dos.jpg">
+<link rel="preload" as="image" href="face-gris.webp">
 
 <style>
 :root{
@@ -167,16 +167,7 @@ body{padding-bottom:84px}
 .product h2{font-size:1.35rem}
 .product .price{margin-top:8px;font-size:1.3rem}
 .gallery{position:relative}
-.stage{perspective:800px;border-radius:12px}
-.stage img{will-change:transform}
-.stage.is3d{touch-action:none;cursor:grab}
-.stage.is3d img{animation:sway 5s ease-in-out infinite}
-.stage.is3d.drag{cursor:grabbing}
-.stage.is3d.drag img{animation:none}
-@keyframes sway{0%,100%{transform:rotateY(-18deg)}50%{transform:rotateY(18deg)}}
-@media (prefers-reduced-motion:reduce){.stage.is3d img{animation:none}}
-.btn3d{position:absolute;top:10px;right:10px;z-index:2;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.93);font-weight:800;font-size:.85rem;cursor:pointer}
-.btn3d[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.stage{border-radius:12px}
 .dots{display:flex;justify-content:center;gap:8px;margin:10px 0 0}
 .dots i{width:8px;height:8px;border-radius:8px;background:var(--line);transition:width .2s,background-color .2s}
 .dots i.on{width:22px;background:var(--green)}
@@ -186,12 +177,6 @@ body{padding-bottom:84px}
 .bar b{display:block;font:900 1.1rem/1.1 var(--display);color:var(--green-dark)}
 .bar span{font-size:.85rem;color:var(--muted)}
 .bar a{padding:13px 22px;border-radius:var(--radius);background:var(--green);color:#fff;font-weight:800;text-decoration:none}
-.turn{position:absolute;inset:0;transform-style:preserve-3d}
-.turn img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:none!important;pointer-events:none;user-select:none;-webkit-user-drag:none}
-.turn .face{backface-visibility:hidden}
-.stage.is3d{touch-action:pan-y;position:relative;background:radial-gradient(ellipse at 50% 85%,#e9e5d6 0,#fff 62%)}
-.btn3d{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.btn3d[aria-pressed="true"]{background:#fff;color:var(--green-dark);border-color:var(--green)}
 </style>
 </head>
 <body>
@@ -350,26 +335,34 @@ const CONFIG = {
       price: 3500, sizes: ["S", "M", "L", "XL"],
       colors: [
         { id: "gris", label: "Gris", hex: "#9a9a9a", photos: [
-          { src: "MCA%20hoodie%20gris%20dos.jpg", thumb: "MCA%20hoodie%20gris%20dos.jpg",
+          { view: "de face", src: "face-gris.webp", thumb: "face-gris.webp",
+            alt: "Hoodie gris vu de face, uni, avec capuche et poche kangourou." },
+          { view: "de dos", src: "MCA%20hoodie%20gris%20dos.jpg", thumb: "MCA%20hoodie%20gris%20dos.jpg",
             alt: "Hoodie gris vu de dos avec un grand motif Mouloudia Club d’Alger : écusson MCA 1921, vue d’Alger, stade et bannière « Depuis 1921 – Un lien éternel »." }
-        ], view3d: { front: "3d-face-gris.webp", back: "MCA%20hoodie%20gris%20dos.jpg" }},
+        ]},
         { id: "noir", label: "Noir", hex: "#1b1b1b", photos: [
-          { src: "MCA%20hoodie%20noir%20dos.jpg", thumb: "MCA%20hoodie%20noir%20dos.jpg",
+          { view: "de face", src: "face-noir.webp", thumb: "face-noir.webp",
+            alt: "Hoodie noir vu de face, uni, avec capuche et poche kangourou." },
+          { view: "de dos", src: "MCA%20hoodie%20noir%20dos.jpg", thumb: "MCA%20hoodie%20noir%20dos.jpg",
             alt: "Hoodie noir vu de dos avec le motif Mouloudia." }
-        ], view3d: { front: "3d-face-noir.webp", back: "MCA%20hoodie%20noir%20dos.jpg" }}
+        ]}
       ]},
     { id: "usma", short: "USMA", name: "Hoodie USM Alger",
       sub: "Motif USM Alger imprimé au dos. Gris ou noir, du S au XL.",
       price: 3500, sizes: ["S", "M", "L", "XL"],
       colors: [
         { id: "gris", label: "Gris", hex: "#9a9a9a", photos: [
-          { src: "USMA%20hoodie%20gris%20dos.jpg", thumb: "USMA%20hoodie%20gris%20dos.jpg",
+          { view: "de face", src: "face-gris.webp", thumb: "face-gris.webp",
+            alt: "Hoodie gris vu de face, uni, avec capuche et poche kangourou." },
+          { view: "de dos", src: "usma-dos-gris.webp", thumb: "usma-dos-gris.webp",
             alt: "Hoodie gris vu de dos avec un grand motif USM Alger : écusson USMA 1937, vue d’Alger et de la baie, supporters de Soustara et bannière « Depuis 1937 – Un lien éternel »." }
-        ], view3d: { front: "3d-face-gris.webp", back: "3d-usma-dos-gris.webp" }},
+        ]},
         { id: "noir", label: "Noir", hex: "#1b1b1b", photos: [
-          { src: "USMA%20hoodie%20noir%20dos.jpg", thumb: "USMA%20hoodie%20noir%20dos.jpg",
+          { view: "de face", src: "face-noir.webp", thumb: "face-noir.webp",
+            alt: "Hoodie noir vu de face, uni, avec capuche et poche kangourou." },
+          { view: "de dos", src: "usma-dos-noir.webp", thumb: "usma-dos-noir.webp",
             alt: "Hoodie noir vu de dos avec le motif USM Alger : écusson USMA 1937 et bannière « Depuis 1937 – Un lien éternel »." }
-        ], view3d: { front: "3d-face-noir.webp", back: "3d-usma-dos-noir.webp" }}
+        ]}
       ]}
   ]
 };
@@ -460,7 +453,6 @@ function showCardPhoto(card, pid, idx) {
   const stage = $(".stage", card);
   cardState[pid] = entry.color.id;
   card.querySelectorAll(".thumbs button").forEach((b, i) => b.setAttribute("aria-current", i === idx ? "true" : "false"));
-  if (stage.classList.contains("is3d")) { build3d(card, pid); return; }
   stage.innerHTML = "";
   const img = new Image();
   img.alt = entry.photo.alt;
@@ -474,39 +466,6 @@ function showCardPhoto(card, pid, idx) {
   };
   img.src = entry.photo.src;
   stage.appendChild(img);
-}
-/* Vue 3D : face + dos réels, avec de l’épaisseur, qui tournent à 360° */
-const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-function build3d(card, pid) {
-  const stage = $(".stage", card), v = colorById(pid, cardState[pid]).view3d;
-  stage.innerHTML = "";
-  const turn = document.createElement("div");
-  turn.className = "turn";
-  const add = (src, tf, cls, filter) => {
-    const i = new Image();
-    i.src = src; i.alt = ""; i.draggable = false; i.className = cls;
-    i.style.transform = tf;
-    if (filter) i.style.filter = filter;
-    turn.appendChild(i);
-  };
-  const D = 20, N = 8;
-  for (let k = 0; k <= N; k++) add(v.front, `translateZ(${-D + 2 * D * k / N}px)`, "", "brightness(.6)");
-  add(v.front, `translateZ(${D + .5}px)`, "face");
-  add(v.back, `rotateY(180deg) translateZ(${D + .5}px)`, "face");
-  stage.appendChild(turn);
-  card._turn = turn;
-}
-function run3d(card) {
-  const s = card._s = card._s || { ang: 25, drag: false, last: 0 };
-  const stage = $(".stage", card);
-  const tick = t => {
-    if (!stage.classList.contains("is3d")) { s.on = false; return; }
-    if (!s.drag && !reduceMotion) s.ang += (t - (s.last || t)) * 0.03;
-    s.last = t;
-    if (card._turn) card._turn.style.transform = `rotateY(${s.ang}deg)`;
-    requestAnimationFrame(tick);
-  };
-  if (!s.on) { s.on = true; s.last = 0; requestAnimationFrame(tick); }
 }
 function showColorOnCard(pid, cid) {
   const card = $(`.product[data-id="${pid}"]`);
@@ -524,13 +483,13 @@ function buildProducts() {
     card.innerHTML =
       `<h2 id="t-${p.id}">${p.name}</h2><p class="sub">${p.sub}</p>` +
       `<p class="price">${fmt(p.price)}<small>par hoodie</small></p>` +
-            `<div class="gallery"><div class="stage"></div><button type="button" class="btn3d" aria-pressed="false">Vue 3D</button><div class="thumbs" role="group" aria-label="Choisir un coloris"></div></div>` +
+            `<div class="gallery"><div class="stage"></div><div class="thumbs" role="group" aria-label="Choisir un coloris"></div></div>` +
       `<button type="button" class="cta-top" data-order>Choisir ce hoodie ${p.short}</button>`;
     const th = $(".thumbs", card);
     photos.forEach((e, i) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.setAttribute("aria-label", "Voir le coloris " + e.color.label.toLowerCase());
+      b.setAttribute("aria-label", "Voir le hoodie " + e.photo.view + ", coloris " + e.color.label.toLowerCase());
       const t = new Image();
       t.src = e.photo.thumb; t.alt = ""; t.width = 64; t.height = 64; t.loading = "lazy";
       b.appendChild(t);
@@ -540,21 +499,6 @@ function buildProducts() {
     $("[data-order]", card).addEventListener("click", () => orderProduct(p.id));
     root.appendChild(card);
     showCardPhoto(card, p.id, 0);
-    const st = $(".stage", card), b3 = $(".btn3d", card);
-    b3.textContent = "Vue 3D 360°";
-    b3.addEventListener("click", () => {
-      const on = b3.getAttribute("aria-pressed") !== "true";
-      b3.setAttribute("aria-pressed", on);
-      b3.textContent = on ? "Voir la photo" : "Vue 3D 360°";
-      st.classList.toggle("is3d", on);
-      const cur = cardState[p.id];
-      showCardPhoto(card, p.id, photos.findIndex(e => e.color.id === cur));
-      if (on) run3d(card);
-    });
-    let lx = 0;
-    st.addEventListener("pointerdown", e => { if (!st.classList.contains("is3d")) return; card._s.drag = true; lx = e.clientX; st.setPointerCapture(e.pointerId); });
-    st.addEventListener("pointermove", e => { if (card._s && card._s.drag) { card._s.ang += (e.clientX - lx) * 0.7; lx = e.clientX; } });
-    ["pointerup", "pointercancel"].forEach(ev => st.addEventListener(ev, () => { if (card._s) card._s.drag = false; }));
   });
   const dots = $("#dots");
   CONFIG.PRODUCTS.forEach(() => dots.appendChild(document.createElement("i")));
