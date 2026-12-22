@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Produits DZ Store – Commander</title>
-<meta name="description" content="Hoodies MCA et USM Alger, motif au dos. Gris ou noir, tailles S à XL. Commandez en quelques secondes.">
+<meta name="description" content="Hoodies MCA, USM Alger, CR Belouizdad et JS Kabylie, motif au dos. Gris ou noir, tailles S à XL. Commandez en quelques secondes.">
 <meta name="theme-color" content="#161513">
 <meta property="og:title" content="Produits DZ Store – Commandez en ligne">
-<meta property="og:description" content="Motif MCA ou USM Alger au dos. Gris ou noir, tailles S à XL. Commandez en ligne.">
+<meta property="og:description" content="Motif MCA, USMA, CRB ou JSK au dos. Gris ou noir, tailles S à XL. Commandez en ligne.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161513'/%3E%3Cpath d='M12 52V30a20 20 0 0 1 40 0v22' fill='none' stroke='%23b08d4f' stroke-width='5'/%3E%3Crect x='12' y='46' width='40' height='6' fill='%23c9283a'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="nv_mca_gris.jpeg">
@@ -279,6 +279,18 @@ background:repeating-linear-gradient(115deg,transparent 0 34px,rgba(255,255,255,
   .hero{background-size:220% 100%;animation:drift 9s ease-in-out infinite alternate}
   .hero .promo{animation:rise .6s .2s backwards,glow 2.8s 1s ease-in-out infinite}
 }
+
+/* ---- CRB et JSK ---- */
+.product[data-id="crb"]{--c1:#d71920;--c2:#d71920;--bg:#3d0507}
+.product[data-id="jsk"]{--c1:#137a35;--c2:#ffd400;--bg:#07301a}
+.product[data-id="jsk"]::before{background:linear-gradient(90deg,#ffd400 0 50%,#137a35 50%)}
+.item:has(input[name^="model"][value="crb"]:checked){border-top-color:#d71920}
+.item:has(input[name^="model"][value="jsk"]:checked){border-top-color:#ffd400}
+.opt input[name^="model"][value="crb"]:checked+span,.item:has(input[name^="model"][value="crb"]:checked) .opt input:checked+span{background:#d71920;border-color:#d71920}
+.opt input[name^="model"][value="jsk"]:checked+span,.item:has(input[name^="model"][value="jsk"]:checked) .opt input:checked+span{background:#137a35;border-color:#137a35}
+/* 4 modèles : grille 2 × 2 sur grand écran */
+@media (min-width:760px){#products{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
+.product+.product+.product{animation-delay:.55s}
 </style>
 </head>
 <body>
@@ -456,6 +468,32 @@ const CONFIG = {
         { id: "noir", label: "Noir", hex: "#1b1b1b", photos: [
           { view: "de dos", src: "nv_usma_noir.jpeg", thumb: "nv_usma_noir.jpeg",
             alt: "Hoodie USMA noir vu de dos : titre USM Alger, photos du stade et de l’équipe." }
+        ]}
+      ]},
+    { id: "crb", short: "CRB", name: "Hoodie CR Belouizdad",
+      sub: "Motif CR Belouizdad imprimé au dos. Gris ou noir, du S au XL.",
+      price: 3500, sizes: ["S", "M", "L", "XL"],
+      colors: [
+        { id: "gris", label: "Gris", hex: "#9a9a9a", photos: [
+          { view: "de dos", src: "crb_gris.jpeg", thumb: "crb_gris.jpeg",
+            alt: "Hoodie CRB gris vu de dos : titre CR Belouizdad, photos du stade et de l’équipe." }
+        ]},
+        { id: "noir", label: "Noir", hex: "#1b1b1b", photos: [
+          { view: "de dos", src: "crb_noir.jpeg", thumb: "crb_noir.jpeg",
+            alt: "Hoodie CRB noir vu de dos : titre CR Belouizdad, photos du stade et de l’équipe." }
+        ]}
+      ]},
+    { id: "jsk", short: "JSK", name: "Hoodie JS Kabylie",
+      sub: "Motif JS Kabylie imprimé au dos. Gris ou noir, du S au XL.",
+      price: 3500, sizes: ["S", "M", "L", "XL"],
+      colors: [
+        { id: "gris", label: "Gris", hex: "#9a9a9a", photos: [
+          { view: "de dos", src: "jsk_gris.jpeg", thumb: "jsk_gris.jpeg",
+            alt: "Hoodie JSK gris vu de dos : titre JS Kabylie, photos du stade et de l’équipe." }
+        ]},
+        { id: "noir", label: "Noir", hex: "#1b1b1b", photos: [
+          { view: "de dos", src: "jsk_noir.jpeg", thumb: "jsk_noir.jpeg",
+            alt: "Hoodie JSK noir vu de dos : titre JS Kabylie, photos du stade et de l’équipe." }
         ]}
       ]}
   ]
