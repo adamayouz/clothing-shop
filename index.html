@@ -235,6 +235,50 @@ background:repeating-linear-gradient(115deg,transparent 0 34px,rgba(255,255,255,
 .item:has(input[name^="model"][value="usma"]:checked){border-top-color:#c8102e}
 .opt input[name^="model"][value="mca"]:checked+span,.item:has(input[name^="model"][value="mca"]:checked) .opt input:checked+span{background:#0b6b3a;border-color:#0b6b3a}
 .opt input[name^="model"][value="usma"]:checked+span,.item:has(input[name^="model"][value="usma"]:checked) .opt input:checked+span{background:#c8102e;border-color:#c8102e}
+
+/* ---- Motion design ---- */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+  @keyframes wipe{from{transform:scaleX(0)}}
+  @keyframes card-in{from{opacity:0;transform:translateY(36px) rotate(1.5deg)}}
+  @keyframes swap{from{opacity:0;transform:scale(1.06)}}
+  @keyframes bar-in{from{transform:translateY(100%)}}
+  @keyframes pop{from{opacity:0;transform:scale(.92)}}
+  @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-2px)}}
+  @keyframes spin{to{transform:rotate(1turn)}}
+
+  /* Entrée de la page */
+  .stripe{transform-origin:left;animation:wipe .7s cubic-bezier(.2,.8,.2,1) backwards}
+  .hero h1,.hero .sub,.hero .promo{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+  .hero .sub{animation-delay:.1s}
+  .hero .promo{animation-delay:.2s}
+  .hero h1::after{animation:wipe .5s .35s ease-out backwards}
+  .product{animation:card-in .7s .25s cubic-bezier(.2,.9,.3,1.15) backwards}
+  .product+.product{animation-delay:.4s}
+  .product::before{transform-origin:left;animation:wipe .8s .7s ease-out backwards}
+
+  /* Réactions aux actions */
+  .stage img{animation:swap .45s ease-out}
+  .item.is-new{animation:rise .4s ease-out}
+  .bar:not([hidden]){animation:bar-in .35s cubic-bezier(.2,.8,.2,1)}
+  .done:not([hidden]){animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+  .error.on,.alert.on{animation:shake .35s}
+  .tarifs[open] .tarifs-body{animation:rise .3s ease-out}
+  .opt span,.cta-top,.send,.add,.bar a,.thumbs button,.qty button{transition:background-color .2s,border-color .2s,color .2s,scale .12s}
+  .opt input:active+span,.cta-top:active,.send:active:not(:disabled),.add:active,.bar a:active,.thumbs button:active,.qty button:active{scale:.95}
+  .send:disabled::after{content:"";display:inline-block;width:16px;height:16px;margin-left:10px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+}
+
+/* ---- Motion, deuxième couche ---- */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+  @keyframes drift{to{background-position:100% 0}}
+  @keyframes glow{50%{box-shadow:0 0 18px rgba(227,199,143,.55)}}
+  .stage{position:relative}
+  .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);animation:shine 5s 1.2s ease-in-out infinite}
+  .hero{background-size:220% 100%;animation:drift 9s ease-in-out infinite alternate}
+  .hero .promo{animation:rise .6s .2s backwards,glow 2.8s 1s ease-in-out infinite}
+}
 </style>
 </head>
 <body>
@@ -921,6 +965,68 @@ sendBtn.addEventListener("click", async () => {
   addItem();
   $("#adresse-field").hidden = !selectedDelivery().needsAddress;
   update();
+})();
+</script>
+
+<script>
+/* Motion : nouveaux articles et montants qui changent */
+(() => {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => n.classList && n.classList.add("is-new"))))
+    .observe(document.getElementById("items"), { childList: true });
+  ["total", "bar-total"].forEach(id => {
+    const el = document.getElementById(id);
+    let last = el.textContent;
+    el.style.display = id === "total" ? "inline-block" : "block";
+    new MutationObserver(() => {
+      if (el.textContent === last) return;
+      last = el.textContent;
+      if (!calm.matches && el.animate) el.animate([{ transform: "translateY(8px)", opacity: .2 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "ease-out" });
+    }).observe(el, { childList: true });
+  });
+})();
+</script>
+
+<script>
+/* Motion : apparitions au défilement, hoodie qui vole, confettis */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) return;
+  const ease = "cubic-bezier(.2,.8,.2,1)";
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.style.opacity = "";
+      e.target.animate([{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: ease });
+    }));
+    document.querySelectorAll("#tarifs, #commande fieldset, .summary").forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight) { el.style.opacity = 0; io.observe(el); }
+    });
+  }
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-order]");
+    const img = btn && btn.closest(".product").querySelector(".stage img");
+    if (!img) return;
+    const r = img.getBoundingClientRect(), fly = img.cloneNode();
+    fly.alt = "";
+    fly.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;object-fit:contain;background:#fff;border-radius:12px;z-index:50;pointer-events:none;animation:none`;
+    document.body.appendChild(fly);
+    fly.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${innerWidth / 2 - r.left - r.width / 2}px, ${innerHeight - r.top - r.height / 2}px) scale(.1) rotate(12deg)`, opacity: .3 }], { duration: 750, easing: "cubic-bezier(.5,-0.2,.7,1)" }).onfinish = () => fly.remove();
+  }, true);
+
+  const done = document.getElementById("done");
+  new MutationObserver(() => {
+    if (done.hidden) return;
+    const colors = ["#0b6b3a", "#d0213a", "#b08d4f", "#161513"];
+    for (let i = 0; i < 60; i++) {
+      const c = document.createElement("i");
+      c.style.cssText = `position:fixed;top:-12px;left:${Math.random() * 100}vw;width:8px;height:14px;background:${colors[i % 4]};z-index:50;pointer-events:none`;
+      document.body.appendChild(c);
+      c.animate([{ transform: "none" }, { transform: `translate(${Math.random() * 120 - 60}px, ${innerHeight + 30}px) rotate(${Math.random() * 900}deg)` }], { duration: 1600 + Math.random() * 1400, delay: Math.random() * 400, easing: "ease-in", fill: "backwards" }).onfinish = () => c.remove();
+    }
+  }).observe(done, { attributes: true, attributeFilter: ["hidden"] });
 })();
 </script>
 </body>
